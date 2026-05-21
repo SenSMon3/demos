@@ -1,0 +1,233 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="-22 -17 996 316"
+     fill="none" stroke="#cabfff" stroke-width="0" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Batch Lane</title>
+  <desc id="desc">Sixteen input rows share one ONNX Runtime call and receive individual results.</desc>
+  <style>
+    text {font:700 16px "Segoe UI",system-ui,sans-serif;text-anchor:middle;fill:#cabfff;stroke:none}
+    #plugs text {font:600 13px Consolas,monospace;fill:#e1d9ff}
+    #orbit {transform-origin:476px 141px;animation:orbit 8s linear infinite}
+    #matrix {animation:pack 5s ease-in-out infinite}
+    .output {animation:return 5s ease-in-out infinite}
+    .light {opacity:0}
+    @keyframes orbit {to {transform:rotate(360deg)}}
+    @keyframes pack {0%,22%,100% {opacity:.23} 43%,94% {opacity:1}}
+    @keyframes return {0%,62%,100% {opacity:.15} 78%,94% {opacity:1}}
+    .lane0 {animation:lane0 5s ease-in-out infinite}
+    @keyframes lane0 {
+      9% {opacity:0;transform:translate(151px,28px) scale(1.4)}
+      17% {opacity:1;transform:translate(228px,36px) scale(1.4)}
+      25% {opacity:1;transform:translate(321px,60px) scale(1.4)}
+      33% {opacity:0;transform:translate(415px,120px) scale(1.4)}
+    }
+    .path0 {animation:path0 5s ease-in-out infinite}
+    @keyframes path0 {
+      51% {opacity:0;transform:translate(537px,120px) scale(1.4)}
+      59% {opacity:1;transform:translate(631px,60px) scale(1.4)}
+      67% {opacity:1;transform:translate(724px,36px) scale(1.4)}
+      75% {opacity:0;transform:translate(801px,28px) scale(1.4)}
+    }
+    .lane1 {animation:lane1 5s ease-in-out infinite}
+    @keyframes lane1 {
+      11% {opacity:0;transform:translate(151px,88px) scale(1.4)}
+      19% {opacity:1;transform:translate(228px,96px) scale(1.4)}
+      27% {opacity:1;transform:translate(321px,114px) scale(1.4)}
+      35% {opacity:0;transform:translate(415px,134px) scale(1.4)}
+    }
+    .path1 {animation:path1 5s ease-in-out infinite}
+    @keyframes path1 {
+      53% {opacity:0;transform:translate(537px,134px) scale(1.4)}
+      61% {opacity:1;transform:translate(631px,114px) scale(1.4)}
+      69% {opacity:1;transform:translate(724px,96px) scale(1.4)}
+      77% {opacity:0;transform:translate(801px,88px) scale(1.4)}
+    }
+    .lane2 {animation:lane2 5s ease-in-out infinite}
+    @keyframes lane2 {
+      13% {opacity:0;transform:translate(151px,148px) scale(1.4)}
+      21% {opacity:1;transform:translate(228px,156px) scale(1.4)}
+      29% {opacity:1;transform:translate(321px,168px) scale(1.4)}
+      37% {opacity:0;transform:translate(415px,148px) scale(1.4)}
+    }
+    .path2 {animation:path2 5s ease-in-out infinite}
+    @keyframes path2 {
+      55% {opacity:0;transform:translate(537px,148px) scale(1.4)}
+      63% {opacity:1;transform:translate(631px,168px) scale(1.4)}
+      71% {opacity:1;transform:translate(724px,156px) scale(1.4)}
+      79% {opacity:0;transform:translate(801px,148px) scale(1.4)}
+    }
+    .lane3 {animation:lane3 5s ease-in-out infinite}
+    @keyframes lane3 {
+      15% {opacity:0;transform:translate(151px,208px) scale(1.4)}
+      23% {opacity:1;transform:translate(228px,216px) scale(1.4)}
+      31% {opacity:1;transform:translate(321px,222px) scale(1.4)}
+      39% {opacity:0;transform:translate(415px,162px) scale(1.4)}
+    }
+    .path3 {animation:path3 5s ease-in-out infinite}
+    @keyframes path3 {
+      57% {opacity:0;transform:translate(537px,162px) scale(1.4)}
+      65% {opacity:1;transform:translate(631px,222px) scale(1.4)}
+      73% {opacity:1;transform:translate(724px,216px) scale(1.4)}
+      81% {opacity:0;transform:translate(801px,208px) scale(1.4)}
+    }
+    :root:target * { animation: none !important }
+    @media (prefers-reduced-motion: reduce) { * { animation:none !important } }
+  </style>
+  <rect x="-22" y="-17" width="996" height="316" rx="16" fill="#151327" stroke="none"/>
+  <defs>
+    <pattern id="pads" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M0 0v5" stroke="#ad98ff" stroke-width="1.8"/>
+    </pattern>
+    <pattern id="field" width="19" height="19" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".9" fill="#a58ded" opacity=".23"/>
+    </pattern>
+    <radialGradient id="halo"><stop stop-color="#7a63fd" stop-opacity=".42"/><stop offset="1" stop-color="#6944d1" stop-opacity="0"/></radialGradient>
+    <radialGradient id="spark"><stop stop-color="white"/><stop offset=".17" stop-color="currentColor"/><stop offset=".45" stop-color="currentColor" stop-opacity=".42"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+    <linearGradient id="frame" x2="1" y2="1"><stop stop-color="#efeaff"/><stop offset=".28" stop-color="#b09aff"/><stop offset=".67" stop-color="#6357aa"/><stop offset="1" stop-color="#85dbfb"/></linearGradient>
+    <linearGradient id="die" x2=".35" y2="1"><stop stop-color="#423964"/><stop offset="1" stop-color="#19162a"/></linearGradient>
+    <linearGradient id="arc"><stop stop-color="#aa95ff"/><stop offset="1" stop-color="#78deff"/></linearGradient>
+    <g id="pins" stroke="#ada6dd" stroke-width="4">
+      <path d="M-35 51v11m14-11v11m14-11v11m14-11v11m14-11v11m14-11v11"/>
+    </g>
+    <g id="socket"><circle r="7" fill="#17142b" stroke="currentColor" stroke-width="1.25"/><circle r="3.4" fill="currentColor"/></g>
+    <g id="flash"><circle r="18" fill="url(#spark)"/><circle r="3.1" fill="white"/></g>
+  </defs>
+  <rect width="952" height="282" fill="url(#field)"/>
+  <ellipse id="energy" cx="476" cy="141" rx="265" ry="155" fill="url(#halo)"/>
+  <g transform="translate(476 141)">
+    <circle r="93" stroke="#998ad3" stroke-opacity=".29"/>
+    <circle r="119" stroke="#b09fff" stroke-width="4" stroke-dasharray="1 8.346" stroke-opacity=".21"/>
+    <circle id="orbit" r="107" stroke="url(#arc)" stroke-width="1.5" stroke-dasharray="30 70 2 10 110 114.15"/>
+    <path stroke="#b2a1f0" d="M0-126v13m0 226v13M-126 0h13m226 0h13"/>
+  </g>
+  <g id="wires">
+    <defs>
+      <path id="net" pathLength="100" d="M152 28C190 28 190 36 228 36M152 43C190 43 190 36 228 36M152 58C190 58 190 66 228 66M152 73C190 73 190 66 228 66M152 88C190 88 190 96 228 96M152 103C190 103 190 96 228 96M152 118C190 118 190 126 228 126M152 133C190 133 190 126 228 126M152 148C190 148 190 156 228 156M152 163C190 163 190 156 228 156M152 178C190 178 190 186 228 186M152 193C190 193 190 186 228 186M152 208C190 208 190 216 228 216M152 223C190 223 190 216 228 216M152 238C190 238 190 246 228 246M152 253C190 253 190 246 228 246M228 36C274 36 274 60 321 60M228 66C274 66 274 60 321 60M228 96C274 96 274 114 321 114M228 126C274 126 274 114 321 114M228 156C274 156 274 168 321 168M228 186C274 186 274 168 321 168M228 216C274 216 274 222 321 222M228 246C274 246 274 222 321 222M321 60C368 60 368 120 415 120M321 114C368 114 368 134 415 134M321 168C368 168 368 148 415 148M321 222C368 222 368 162 415 162"/>
+      <g id="nodes">
+        <use href="#socket" x="228" y="36"/><use href="#socket" x="228" y="66"/><use href="#socket" x="228" y="96"/><use href="#socket" x="228" y="126"/><use href="#socket" x="228" y="156"/><use href="#socket" x="228" y="186"/><use href="#socket" x="228" y="216"/><use href="#socket" x="228" y="246"/>
+        <use href="#socket" x="321" y="60"/><use href="#socket" x="321" y="114"/><use href="#socket" x="321" y="168"/><use href="#socket" x="321" y="222"/>
+      </g>
+    </defs>
+    <use href="#net" stroke="#957ae2" stroke-width="2"/>
+    <use href="#net" stroke="#59badc" stroke-width="2" transform="translate(952 0) scale(-1 1)"/>
+  </g>
+  <g id="plugs" transform="translate(476 141)">
+    <use href="#pins"/><use href="#pins" transform="rotate(90)"/><use href="#pins" transform="rotate(180)"/><use href="#pins" transform="rotate(270)"/>
+    <rect x="-52" y="-52" width="104" height="104" rx="14" fill="url(#die)" stroke="url(#frame)" stroke-width="2.5"/>
+    <rect x="-42" y="-42" width="84" height="84" rx="7" stroke="#8d81bb" stroke-width="1.5" fill="#131124"/>
+    <circle cx="-34" cy="-33" r="2.5" fill="#a193cc"/>
+    <g id="matrix">
+    <rect x="-25" y="-31" width="10" height="10" rx="2" fill="#ffc16e"/>
+    <rect x="-12" y="-31" width="10" height="10" rx="2" fill="#b6a1ff"/>
+    <rect x="1" y="-31" width="10" height="10" rx="2" fill="#b6a1ff"/>
+    <rect x="14" y="-31" width="10" height="10" rx="2" fill="#b6a1ff"/>
+    <rect x="-25" y="-18" width="10" height="10" rx="2" fill="#b6a1ff"/>
+    <rect x="-12" y="-18" width="10" height="10" rx="2" fill="#b6a1ff"/>
+    <rect x="1" y="-18" width="10" height="10" rx="2" fill="#b6a1ff"/>
+    <rect x="14" y="-18" width="10" height="10" rx="2" fill="#b6a1ff"/>
+    <rect x="-25" y="-5" width="10" height="10" rx="2" fill="#b6a1ff"/>
+    <rect x="-12" y="-5" width="10" height="10" rx="2" fill="#b6a1ff"/>
+    <rect x="1" y="-5" width="10" height="10" rx="2" fill="#b6a1ff"/>
+    <rect x="14" y="-5" width="10" height="10" rx="2" fill="#b6a1ff"/>
+    <rect x="-25" y="8" width="10" height="10" rx="2" fill="#b6a1ff"/>
+    <rect x="-12" y="8" width="10" height="10" rx="2" fill="#b6a1ff"/>
+    <rect x="1" y="8" width="10" height="10" rx="2" fill="#b6a1ff"/>
+    <rect x="14" y="8" width="10" height="10" rx="2" fill="#b6a1ff"/>
+  </g>
+    <text y="34" text-anchor="middle" fill="#e1d9ff">ONNX</text>
+  </g>
+  <g id="relays">
+    <use href="#nodes" color="#b999ff"/>
+    <use href="#nodes" color="#80e5ff" transform="translate(952 0) scale(-1 1)"/>
+  </g>
+  <g id="queueRows">
+    <g transform="translate(0 28)">
+      <rect x="12" y="-5" width="114.1" height="10" rx="2" fill="#ffc16e"/>
+      <rect x="126.1" y="-5" width="19.9" height="10" fill="url(#pads)"/>
+      <rect x="806" y="-5" width="131" height="10" rx="3" fill="#ffc16e" class="output"/>
+    </g>
+    <g transform="translate(0 43)">
+      <rect x="12" y="-5" width="129.0" height="10" rx="2" fill="#b6a1ff"/>
+      <rect x="141.0" y="-5" width="5.0" height="10" fill="url(#pads)"/>
+      <rect x="806" y="-5" width="131" height="10" rx="3" fill="#76d9f4" class="output"/>
+    </g>
+    <g transform="translate(0 58)">
+      <rect x="12" y="-5" width="29.8" height="10" rx="2" fill="#b6a1ff"/>
+      <rect x="41.8" y="-5" width="104.2" height="10" fill="url(#pads)"/>
+      <rect x="806" y="-5" width="131" height="10" rx="3" fill="#76d9f4" class="output"/>
+    </g>
+    <g transform="translate(0 73)">
+      <rect x="12" y="-5" width="52.1" height="10" rx="2" fill="#b6a1ff"/>
+      <rect x="64.1" y="-5" width="81.9" height="10" fill="url(#pads)"/>
+      <rect x="806" y="-5" width="131" height="10" rx="3" fill="#76d9f4" class="output"/>
+    </g>
+    <g transform="translate(0 88)">
+      <rect x="12" y="-5" width="129.0" height="10" rx="2" fill="#b6a1ff"/>
+      <rect x="141.0" y="-5" width="5.0" height="10" fill="url(#pads)"/>
+      <rect x="806" y="-5" width="131" height="10" rx="3" fill="#76d9f4" class="output"/>
+    </g>
+    <g transform="translate(0 103)">
+      <rect x="12" y="-5" width="47.1" height="10" rx="2" fill="#b6a1ff"/>
+      <rect x="59.1" y="-5" width="86.9" height="10" fill="url(#pads)"/>
+      <rect x="806" y="-5" width="131" height="10" rx="3" fill="#76d9f4" class="output"/>
+    </g>
+    <g transform="translate(0 118)">
+      <rect x="12" y="-5" width="106.7" height="10" rx="2" fill="#b6a1ff"/>
+      <rect x="118.7" y="-5" width="27.3" height="10" fill="url(#pads)"/>
+      <rect x="806" y="-5" width="131" height="10" rx="3" fill="#76d9f4" class="output"/>
+    </g>
+    <g transform="translate(0 133)">
+      <rect x="12" y="-5" width="67.0" height="10" rx="2" fill="#b6a1ff"/>
+      <rect x="79.0" y="-5" width="67.0" height="10" fill="url(#pads)"/>
+      <rect x="806" y="-5" width="131" height="10" rx="3" fill="#76d9f4" class="output"/>
+    </g>
+    <g transform="translate(0 148)">
+      <rect x="12" y="-5" width="59.6" height="10" rx="2" fill="#b6a1ff"/>
+      <rect x="71.6" y="-5" width="74.4" height="10" fill="url(#pads)"/>
+      <rect x="806" y="-5" width="131" height="10" rx="3" fill="#76d9f4" class="output"/>
+    </g>
+    <g transform="translate(0 163)">
+      <rect x="12" y="-5" width="27.3" height="10" rx="2" fill="#b6a1ff"/>
+      <rect x="39.3" y="-5" width="106.7" height="10" fill="url(#pads)"/>
+      <rect x="806" y="-5" width="131" height="10" rx="3" fill="#76d9f4" class="output"/>
+    </g>
+    <g transform="translate(0 178)">
+      <rect x="12" y="-5" width="129.0" height="10" rx="2" fill="#b6a1ff"/>
+      <rect x="141.0" y="-5" width="5.0" height="10" fill="url(#pads)"/>
+      <rect x="806" y="-5" width="131" height="10" rx="3" fill="#76d9f4" class="output"/>
+    </g>
+    <g transform="translate(0 193)">
+      <rect x="12" y="-5" width="32.3" height="10" rx="2" fill="#b6a1ff"/>
+      <rect x="44.3" y="-5" width="101.7" height="10" fill="url(#pads)"/>
+      <rect x="806" y="-5" width="131" height="10" rx="3" fill="#76d9f4" class="output"/>
+    </g>
+    <g transform="translate(0 208)">
+      <rect x="12" y="-5" width="134.0" height="10" rx="2" fill="#b6a1ff"/>
+      <rect x="146.0" y="-5" width="0.0" height="10" fill="url(#pads)"/>
+      <rect x="806" y="-5" width="131" height="10" rx="3" fill="#76d9f4" class="output"/>
+    </g>
+    <g transform="translate(0 223)">
+      <rect x="12" y="-5" width="37.2" height="10" rx="2" fill="#b6a1ff"/>
+      <rect x="49.2" y="-5" width="96.8" height="10" fill="url(#pads)"/>
+      <rect x="806" y="-5" width="131" height="10" rx="3" fill="#76d9f4" class="output"/>
+    </g>
+    <g transform="translate(0 238)">
+      <rect x="12" y="-5" width="62.0" height="10" rx="2" fill="#b6a1ff"/>
+      <rect x="74.0" y="-5" width="72.0" height="10" fill="url(#pads)"/>
+      <rect x="806" y="-5" width="131" height="10" rx="3" fill="#76d9f4" class="output"/>
+    </g>
+    <g transform="translate(0 253)">
+      <rect x="12" y="-5" width="24.8" height="10" rx="2" fill="#b6a1ff"/>
+      <rect x="36.8" y="-5" width="109.2" height="10" fill="url(#pads)"/>
+      <rect x="806" y="-5" width="131" height="10" rx="3" fill="#76d9f4" class="output"/>
+    </g>
+  </g>
+  <g id="signal">
+    <use href="#flash" class="light lane0" color="#ead3ff" x="0" y="0"/>
+    <use href="#flash" class="light back path0" color="#99ebff" x="0" y="0"/>
+    <use href="#flash" class="light lane1" color="#ead3ff" x="0" y="0"/>
+    <use href="#flash" class="light back path1" color="#99ebff" x="0" y="0"/>
+    <use href="#flash" class="light lane2" color="#ead3ff" x="0" y="0"/>
+    <use href="#flash" class="light back path2" color="#99ebff" x="0" y="0"/>
+    <use href="#flash" class="light lane3" color="#ead3ff" x="0" y="0"/>
+    <use href="#flash" class="light back path3" color="#99ebff" x="0" y="0"/>
+  </g>
+</svg>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fafbf9">
+  <title>AI tools in motion · SenSMon3</title>
+  <meta name="description" content="Try six interactive AI demos. Switch LLM providers, check a citation or replay a worker crash, then read the code on GitHub.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI tools in motion · SenSMon3">
+  <meta property="og:description" content="Six interactive demos with source code, in English and Chinese.">
+  <meta property="og:image" content="https://sensmon3.github.io/demos/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Model Ferry, Triage Desk, Tool Receipts, Source Window, Redis Queue and Batch Lane">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://sensmon3.github.io/demos/">
+  <link rel="alternate" hreflang="zh-CN" href="https://sensmon3.github.io/demos/?lang=zh">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M6 18 18 6M6 6h12v12"/>
+    </symbol>
+    <symbol id="code" viewBox="0 0 24 24">
+      <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>
+    </symbol>
+  </svg>
+  <header>
+    <div class="brand"><img src="mark.svg" width="34" height="34" alt="">SenSMon3</div>
+    <nav>
+      <a class="out" href="https://github.com/SenSMon3">GitHub<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <div class="languages" role="group" aria-label="Language / 语言" hidden>
+        <button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" lang="zh-CN" aria-pressed="false">中文</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1 data-zh="六个交互演示">AI tools in motion</h1>
+      <button type="button" id="motion" hidden>
+        <svg aria-hidden="true" viewBox="0 0 20 20">
+          <path class="pause" d="M5 4v12M11 4v12"/>
+          <path class="play" d="M5 3.5 16 10 5 16.5Z"/>
+        </svg>
+        <span>Pause animations</span>
+      </button>
+    </div>
+
+    <div class="grid">
+      <article class="ferry">
+        <a class="demo" href="https://sensmon3.github.io/model-ferry/">
+          <h2>Model Ferry<svg aria-hidden="true"><use href="#arrow"/></svg></h2>
+          <p data-zh="首字超时，切到备用节点">First token late? Switch providers.</p>
+          <img src="art/ferry.svg" data-zh-src="art/ferry.zh-CN.svg" alt="">
+        </a>
+        <div class="meta">
+          <span>Python · FastAPI</span>
+          <a class="source" href="https://github.com/SenSMon3/model-ferry">
+            <svg aria-hidden="true"><use href="#code"/></svg>
+            <span data-zh="源码">Source</span><span class="sr-only"> · Model Ferry</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="route">
+        <a class="demo" href="https://sensmon3.github.io/triage-desk/">
+          <h2>Triage Desk<svg aria-hidden="true"><use href="#arrow"/></svg></h2>
+          <p data-zh="对照工单原文，决定转给谁">Check where AI wants to send a ticket.</p>
+          <img src="art/route.svg" alt="">
+        </a>
+        <div class="meta">
+          <span>Spring Boot · Vue 3</span>
+          <a class="source" href="https://github.com/SenSMon3/triage-desk">
+            <svg aria-hidden="true"><use href="#code"/></svg>
+            <span data-zh="源码">Source</span><span class="sr-only"> · Triage Desk</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="retry">
+        <a class="demo" href="https://sensmon3.github.io/tool-receipts/">
+          <h2>Tool Receipts<svg aria-hidden="true"><use href="#arrow"/></svg></h2>
+          <p data-zh="请求发两次，面单只打一张">Retry the print job. Get just one label.</p>
+          <img src="art/retry.svg" alt="">
+        </a>
+        <div class="meta">
+          <span>LangGraph · SQLite</span>
+          <a class="source" href="https://github.com/SenSMon3/tool-receipts">
+            <svg aria-hidden="true"><use href="#code"/></svg>
+            <span data-zh="源码">Source</span><span class="sr-only"> · Tool Receipts</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="revision">
+        <a class="demo" href="https://sensmon3.github.io/source-window/">
+          <h2>Source Window<svg aria-hidden="true"><use href="#arrow"/></svg></h2>
+          <p data-zh="退款期限改了，AI 还在引用旧条款">Check a RAG answer for stale quotes.</p>
+          <img src="art/revision.svg" alt="">
+        </a>
+        <div class="meta">
+          <span>Python · SQLite FTS5</span>
+          <a class="source" href="https://github.com/SenSMon3/source-window">
+            <svg aria-hidden="true"><use href="#code"/></svg>
+            <span data-zh="源码">Source</span><span class="sr-only"> · Source Window</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="handoff">
+        <a class="demo" href="https://sensmon3.github.io/redis-inference-queue/">
+          <h2>Redis Queue<svg aria-hidden="true"><use href="#arrow"/></svg></h2>
+          <p data-zh="进程 A 退出后，B 接手未完成的任务">Recover a job after a worker crashes.</p>
+          <img src="art/handoff.svg" alt="">
+        </a>
+        <div class="meta">
+          <span>TypeScript · Redis Streams</span>
+          <a class="source" href="https://github.com/SenSMon3/redis-inference-queue">
+            <svg aria-hidden="true"><use href="#code"/></svg>
+            <span data-zh="源码">Source</span><span class="sr-only"> · Redis Queue</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="batching">
+        <a class="demo" href="https://sensmon3.github.io/batch-lane/">
+          <h2>Batch Lane<svg aria-hidden="true"><use href="#arrow"/></svg></h2>
+          <p data-zh="16 个请求，只跑一次推理">Run 16 requests in one inference call.</p>
+          <img src="art/batching.svg" alt="">
+        </a>
+        <div class="meta">
+          <span>asyncio · ONNX Runtime</span>
+          <a class="source" href="https://github.com/SenSMon3/batch-lane">
+            <svg aria-hidden="true"><use href="#code"/></svg>
+            <span data-zh="源码">Source</span><span class="sr-only"> · Batch Lane</span>
+          </a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <span data-zh="点一张卡片就能试，无需 API 密钥。">Pick a demo. No API key needed.</span>
+    <a class="out" href="https://github.com/SenSMon3/demos">
+      <span data-zh="本站源码">Gallery source</span><svg aria-hidden="true"><use href="#arrow"/></svg>
+    </a>
+  </footer>
+</body>
+</html>
