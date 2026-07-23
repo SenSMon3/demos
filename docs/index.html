@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fafbf9">
   <title>AI tools in motion · SenSMon3</title>
-  <meta name="description" content="Try six interactive AI demos. Switch LLM providers, check a citation or replay a worker crash, then read the code on GitHub.">
+  <meta name="description" content="Try seven interactive AI demos. Switch LLM providers, check a citation or replay a worker crash, then read the code on GitHub.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="AI tools in motion · SenSMon3">
-  <meta property="og:description" content="Six interactive demos with source code, in English and Chinese.">
+  <meta property="og:description" content="Seven interactive demos with source code, in English and Chinese.">
   <meta property="og:image" content="https://sensmon3.github.io/demos/preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Model Ferry, Triage Desk, Tool Receipts, Source Window, Redis Queue and Batch Lane">
+  <meta property="og:image:alt" content="Signal Yard, Model Ferry, Triage Desk, Tool Receipts, Source Window, Redis Queue and Batch Lane">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" hreflang="en" href="https://sensmon3.github.io/demos/">
   <link rel="alternate" hreflang="zh-CN" href="https://sensmon3.github.io/demos/?lang=zh">
@@ -42,7 +42,7 @@
 
   <main>
     <div class="intro">
-      <h1 data-zh="六个交互演示">AI tools in motion</h1>
+      <h1 data-zh="七个交互演示">AI tools in motion</h1>
       <button type="button" id="motion" hidden>
         <svg aria-hidden="true" viewBox="0 0 20 20">
           <path class="pause" d="M5 4v12M11 4v12"/>
@@ -53,6 +53,24 @@
     </div>
 
     <div class="grid">
+      <article class="yard">
+        <a class="demo" href="https://sensmon3.github.io/signal-yard/">
+          <div class="copy">
+            <span class="label" data-zh="智能体调度">Agent harness</span>
+            <h2>Signal Yard<svg aria-hidden="true"><use href="#arrow"/></svg></h2>
+            <p data-zh="用户改了问题，旧答案还在路上。谁来拦下它？">The question changed. Can the old answer still get through?</p>
+          </div>
+          <img src="art/yard.svg" alt="">
+        </a>
+        <div class="meta">
+          <span>Python · SQLite</span>
+          <a class="source" href="https://github.com/SenSMon3/signal-yard">
+            <svg aria-hidden="true"><use href="#code"/></svg>
+            <span data-zh="源码">Source</span><span class="sr-only"> · Signal Yard</span>
+          </a>
+        </div>
+      </article>
+
       <article class="ferry">
         <a class="demo" href="https://sensmon3.github.io/model-ferry/">
           <h2>Model Ferry<svg aria-hidden="true"><use href="#arrow"/></svg></h2>

@@ -27,10 +27,11 @@ function updateMotion() {
   motion.querySelector("span").textContent = text;
   motion.title = text;
 
-  // Each SVG has a static frame at #still and respects reduced motion on its own.
+  // Give the still frame its own cache key. Some image decoders share
+  // an animation timeline between fragment URLs of the same SVG.
   for (const { img, original } of illustrations) {
     const file = zh && img.dataset.zhSrc ? img.dataset.zhSrc : original;
-    const src = file + (paused || reducedMotion.matches ? "#still" : "");
+    const src = file + (paused || reducedMotion.matches ? "?frame=still#still" : "");
     if (img.getAttribute("src") !== src) img.setAttribute("src", src);
   }
 }

@@ -2,11 +2,11 @@
 
 [Open the gallery](https://sensmon3.github.io/demos/) · [简体中文](README.zh-CN.md)
 
-What happens if the first token never arrives, a worker dies, or an agent retries a print job?
+[Signal Yard](https://github.com/SenSMon3/signal-yard) follows two agent sessions through a late reply, a worker crash and a request for clarification.
 
-Pick a card to run the demo. **Source** opens the project on GitHub. All six demos run in your browser without API keys.
+Pick a card to run the demo. **Source** opens the project on GitHub. All seven demos run in your browser without API keys.
 
-[![All six demos and their tech stacks](docs/preview.png)](https://sensmon3.github.io/demos/)
+[![All seven demos in the gallery](docs/preview.png)](https://sensmon3.github.io/demos/)
 
 ## Run the gallery locally
 

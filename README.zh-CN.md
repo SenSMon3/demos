@@ -1,12 +1,12 @@
-# 六个交互演示
+# 七个交互演示
 
 [打开中文版](https://sensmon3.github.io/demos/?lang=zh) · [English](README.md)
 
-模型迟迟不回，什么时候该换供应商？进程突然退出，谁来接手？打印请求重试一次，会多出一张面单吗？
+[Signal Yard](https://github.com/SenSMon3/signal-yard/blob/main/README.zh-CN.md) 里同时跑着两个任务。试试中途改口，或让一个进程停下来，看看谁来接手。
 
-点卡片看演示，点「源码」看实现。六个演示都在浏览器里运行，不用填 API 密钥。
+点卡片看演示，点「源码」看实现。七个演示都在浏览器里运行，不用填 API 密钥。
 
-[![六个演示和各自的技术栈](preview.zh-CN.png)](https://sensmon3.github.io/demos/?lang=zh)
+[![七个交互演示](preview.zh-CN.png)](https://sensmon3.github.io/demos/?lang=zh)
 
 ## 本地预览
 

@@ -165,3 +165,63 @@ footer {
   .out { gap: 1px }
   .brand { font-size: 16px }
 }
+
+/* One wide track for the agent harness. */
+.yard {
+  position: relative;
+  grid-column: 1 / -1;
+  background: #12263e;
+  color: #f9faf7;
+  overflow: hidden;
+}
+.yard .demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 45%;
+  align-items: stretch;
+  padding: 0;
+}
+.yard .copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 17px 26px 66px;
+}
+.yard .label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font: 600 12px/1.5 ui-monospace, Consolas, monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #86e4d5;
+}
+.yard .label::before { content: ""; width: 20px; height: 2px; background: currentColor }
+.yard h2 { font-size: clamp(26px, 2.45vw, 33px); justify-content: start; gap: 12px; margin: 4px 0 0 }
+.yard h2 svg { color: #ffcc78; width: 22px; height: 22px }
+.yard p { font-size: 16px; color: #e9eef6; margin: 6px 0 0; text-wrap: pretty }
+.yard .demo img { height: auto; aspect-ratio: 768 / 332; align-self: center; object-fit: contain; object-position: center; margin: 0; min-height: 0 }
+.yard .meta {
+  position: absolute;
+  left: 26px;
+  width: calc(55% - 52px);
+  bottom: 6px;
+  margin: 0;
+  border-color: #9eb5d04d;
+  pointer-events: none;
+}
+.yard .meta a { color: #ffda94; pointer-events: auto }
+.yard .demo:focus-visible { outline-offset: -4px; outline-color: #ffcc78 }
+@media (min-width: 801px) and (max-width: 1000px) {
+  .yard .copy { padding: 14px 19px 58px }
+  .yard p { font-size: 14px }
+  .yard .meta { left: 19px; width: calc(55% - 38px); bottom: 1px }
+}
+@media (max-width: 800px) {
+  .yard .demo { display: flex }
+  .yard .copy { padding: 18px var(--pad) 14px }
+  .yard p { font-size: 15px }
+  .yard .demo img { height: auto; width: 100%; aspect-ratio: 768 / 332 }
+  .yard .meta { position: static; width: auto; margin: 0 var(--pad) }
+  .yard h2 { justify-content: space-between; font-size: 24px }
+  .yard .label { font-size: 11px }
+}
