@@ -5,20 +5,24 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fafbf9">
   <title>AI tools in motion · SenSMon3</title>
-  <meta name="description" content="Try seven interactive AI demos. Switch LLM providers, check a citation or replay a worker crash, then read the code on GitHub.">
+  <meta name="description" content="Try Signal Yard on a night shift. Change the retry window, compare skill choices and explore six more AI projects.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="AI tools in motion · SenSMon3">
-  <meta property="og:description" content="Seven interactive demos with source code, in English and Chinese.">
+  <meta property="og:description" content="Signal Yard and six more projects, with interactive experiments in English and Chinese.">
   <meta property="og:image" content="https://sensmon3.github.io/demos/preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Signal Yard, Model Ferry, Triage Desk, Tool Receipts, Source Window, Redis Queue and Batch Lane">
+  <meta property="og:image:alt" content="Signal Yard at night. Two trains share a worker while the model gateway asks one to wait.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" hreflang="en" href="https://sensmon3.github.io/demos/">
   <link rel="alternate" hreflang="zh-CN" href="https://sensmon3.github.io/demos/?lang=zh">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="gallery.css">
-  <script defer src="gallery.js"></script>
+  <link rel="stylesheet" href="gallery.css?v=5">
+  <link rel="stylesheet" href="reel.css">
+  <!-- Signal Yard v0.2.0, docs/shift/scenery.js. Kept local for the gallery. -->
+  <script defer src="art/night.js"></script>
+  <script defer src="gallery.js?v=5"></script>
+  <script defer src="reel.js"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -27,6 +31,18 @@
     </symbol>
     <symbol id="code" viewBox="0 0 24 24">
       <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>
+    </symbol>
+    <symbol id="triangle" viewBox="0 0 24 24">
+      <path d="M6 4.5a1 1 0 0 1 1.5-.87l12.8 7.5a1 1 0 0 1 0 1.74l-12.8 7.5A1 1 0 0 1 6 19.5z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="pause" viewBox="0 0 24 24">
+      <path d="M8 5v14m8-14v14" stroke-width="4"/>
+    </symbol>
+    <symbol id="back" viewBox="0 0 24 24">
+      <path d="m15 5-7 7 7 7"/>
+    </symbol>
+    <symbol id="repeat" viewBox="0 0 24 24">
+      <path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/>
     </symbol>
   </svg>
   <header>
@@ -42,7 +58,12 @@
 
   <main>
     <div class="intro">
-      <h1 data-zh="七个交互演示">AI tools in motion</h1>
+      <h1 data-zh="项目演示">AI tools in motion</h1>
+      <div class="watch-tools">
+      <button type="button" id="launch" aria-haspopup="dialog" hidden>
+        <svg aria-hidden="true"><use href="#triangle"/></svg>
+        <span data-zh="快速浏览">Quick tour</span><span class="timecode">0:49</span>
+      </button>
       <button type="button" id="motion" hidden>
         <svg aria-hidden="true" viewBox="0 0 20 20">
           <path class="pause" d="M5 4v12M11 4v12"/>
@@ -50,31 +71,136 @@
         </svg>
         <span>Pause animations</span>
       </button>
+      </div>
     </div>
 
     <div class="grid">
-      <article class="yard">
-        <a class="demo" href="https://sensmon3.github.io/signal-yard/">
-          <div class="copy">
-            <span class="label" data-zh="智能体调度">Agent harness</span>
-            <h2>Signal Yard<svg aria-hidden="true"><use href="#arrow"/></svg></h2>
-            <p data-zh="用户改了问题，旧答案还在路上。谁来拦下它？">The question changed. Can the old answer still get through?</p>
+      <article id="signal-yard" class="yard" aria-labelledby="yard-title" data-budget="12" data-state="done">
+        <div class="yard-copy">
+          <div class="yard-type">
+            <span>Python Agent Harness</span>
+            <a href="https://github.com/SenSMon3/signal-yard/releases/tag/v0.2.0">v0.2.0</a>
           </div>
-          <img src="art/yard.svg" alt="">
-        </a>
-        <div class="meta">
-          <span>Python · SQLite</span>
+          <h2 id="yard-title">Signal Yard</h2>
+          <p data-zh="模型网关让 A17 等 8 秒。只有一个 worker，B04 也得等吗？">The model gateway tells A17 to wait eight seconds. Can the same worker answer B04 first?</p>
+          <div class="yard-actions">
+            <a id="night-shift" data-path="shift" href="https://sensmon3.github.io/signal-yard/shift/?lang=en&amp;budget=12">
+              <span data-zh="进入夜班调度">Open night shift</span>
+              <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </a>
+            <a id="skill-test" data-path="skills" href="https://sensmon3.github.io/signal-yard/shift/?lang=en&amp;view=skills">
+              <span data-zh="技能盲测">Skill test</span>
+              <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="yard-stage">
+          <div id="scene" aria-hidden="true"></div>
+          <div id="shift-controls" hidden>
+            <div class="yard-time">
+              <span id="shift-window" data-zh="重试时限">Retry window</span>
+              <div role="group" aria-labelledby="shift-window">
+                <button type="button" data-budget="8" aria-pressed="false" data-zh="8 秒">8 s</button>
+                <button type="button" data-budget="12" aria-pressed="true" data-zh="12 秒">12 s</button>
+              </div>
+            </div>
+            <div class="yard-result" role="status" aria-atomic="true">
+              <b id="shift-calls">429 → 200</b>
+              <span id="shift-summary">B04 first, then A17</span>
+            </div>
+            <button type="button" id="shift-replay" aria-label="Replay" title="Replay">
+              <svg aria-hidden="true"><use href="#repeat"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="yard-links">
           <a class="source" href="https://github.com/SenSMon3/signal-yard">
             <svg aria-hidden="true"><use href="#code"/></svg>
             <span data-zh="源码">Source</span><span class="sr-only"> · Signal Yard</span>
           </a>
+          <a class="demo" href="https://sensmon3.github.io/signal-yard/">
+            <span data-zh="代码问答">Code Q&amp;A</span>
+            <img src="art/yard.svg" alt="">
+          </a>
+          <a class="more" data-path="expiry" data-zh="时限冲突" href="https://sensmon3.github.io/signal-yard/?lang=en&amp;run=deadline&amp;hours=6">Expiry rules</a>
         </div>
       </article>
+
+      <div class="pair">
+        <a class="feature" id="returns" data-path="dispatch" href="https://sensmon3.github.io/signal-yard/dispatch/?lang=en">
+          <span class="feature-text">
+            <span class="feature-line" data-zh="客服 Agent · 六个项目联调">Return desk · Six projects</span>
+            <span class="feature-title" data-zh="刚才那张面单打出来了吗？">Did the label print?</span>
+            <span class="feature-sub" data-zh="打印机没回话。再发一次，还是先查记录？">The printer went quiet. Retry or check the log?</span>
+            <span class="try-lab"><span data-zh="处理退货">Review a return</span><svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </span>
+          <svg class="postcard sorter" aria-hidden="true" viewBox="0 0 540 188">
+            <g stroke="#173853" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M44 30q6-11 15 0 7-10 17 0m197 0q6-9 14 0 6-8 14 0" stroke-width="2.5" fill="none"/>
+              <circle cx="431" cy="60" r="50" fill="#fff3b3" stroke="none"/>
+              <path d="M21 170h497" stroke="#2f6878" stroke-width="5"/>
+              <path d="M68 135v33h14v-33m207 0v33h16v-33" fill="#517990"/>
+              <rect x="33" y="120" width="413" height="28" rx="13" fill="#224b62"/>
+              <path class="rollers" d="M46 134h339" stroke="#a9d6d2" stroke-width="12" stroke-dasharray="2 24"/>
+              <path d="M138 119V46h142v73h-19V72H159v47Z" fill="#52a39e"/>
+              <path d="M155 72h105l-12 39h-77Z" class="scan" fill="#6ce3d6" stroke="none"/>
+              <rect x="128" y="21" width="160" height="54" rx="12" fill="#f8ab52"/>
+              <rect x="142" y="30" width="132" height="35" rx="7" fill="#163951"/>
+              <g fill="#ffedb9" stroke="none" font-family="monospace" font-size="23" font-weight="bold">
+                <text x="160" y="56">30</text><path d="M201 48h19m-7-6 7 6-7 6" stroke="#ffedb9" stroke-width="3"/>
+                <text x="230" y="56">14</text>
+              </g>
+              <g class="delivery">
+                <path d="M0 118V82l12-9h45v36l-12 9Z" fill="#ffba60"/>
+                <path d="M0 82h45v36M45 82l12-9"/><path d="M18 82h10v12H18Z" fill="#fff3c8" stroke-width="2"/>
+                <path d="M7 102h14m-14 6h6" stroke-width="2.5"/>
+              </g>
+              <path d="M369 67V34q0-12 15-12h62l10 18v27" fill="#fffcde"/>
+              <path d="M365 54h100l20 19v86H343V73Z" fill="#367b82"/>
+              <rect x="332" y="67" width="143" height="100" rx="13" fill="#61b4b0"/>
+              <rect x="330" y="65" width="147" height="55" rx="12" fill="#ffe3a9"/>
+              <circle cx="350" cy="82" r="6" fill="#f86438"/><path d="M433 82h27M347 102h113" stroke-width="7"/>
+              <path d="M369 132h68" stroke-width="2.3"/>
+              <g class="printout">
+                <path d="M360 102h88v51l-6-4-10 4-10-4-10 4-10-4-10 4-10-4-10 4-11-4Z" fill="#fffef0"/>
+                <path d="M370 115h21m-21 7h32m-32 12h68" stroke-dasharray="2 2 4 3 2 3" stroke-width="6"/>
+              </g>
+              <path d="M472 39l11-14m0 24 16-4m-5 16 11 3" stroke="#166873" stroke-width="4"/>
+            </g>
+          </svg>
+        </a>
+        <a class="feature" id="refund" data-path="refund/" href="refund/?lang=en">
+          <span class="feature-text">
+            <span class="feature-line" data-zh="四个服务处理同一张工单">One ticket · Four services</span>
+            <span class="feature-title" data-zh="退款什么时候到账？">When will my refund arrive?</span>
+            <span class="feature-sub" data-zh="草稿写了 10 天，手册刚改成 3 天。还能发吗？">The draft says ten days. The rule now says three.</span>
+            <span class="try-lab"><span data-zh="改一次条款">Try the policy change</span><svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </span>
+          <svg class="postcard" aria-hidden="true" viewBox="0 0 540 188">
+            <g fill="none" stroke-linecap="round" stroke-width="3" stroke="#ffffffb8">
+              <path d="M31 74h21m10 0h4m95 96h42m26-35h26m199-96h26m-10 7h5m-86 131h21m7 0h11M9 163h41M122 41h15"/>
+              <path d="M208 109q7-4 12 0t12 0m-9 6h7m-2-72q7 4 13 0t11 0m-207 2q7 4 13 0t11 0m370 26h22m34 12h15"/>
+            </g>
+            <path d="M105 64Q253-30 410 52" fill="none" stroke="#268580" stroke-width="2.2" stroke-dasharray="5 8" stroke-linecap="round"/>
+            <use href="refund/harbor.svg#library" x="2" y="41" width="212" height="136"/>
+            <text class="calendar-num" x="101" y="120">3</text>
+            <g class="fare">
+              <use href="refund/harbor.svg#wake" x="302" y="22" width="235" height="150"/>
+              <use href="refund/harbor.svg#tug" x="302" y="22" width="235" height="150"/>
+            </g>
+            <g class="courier">
+              <use href="refund/harbor.svg#mail" x="215" y="0" width="92" height="78"/>
+              <use href="refund/harbor.svg#pip" x="215" y="0" width="92" height="78"/>
+              <use href="refund/harbor.svg#wing" x="215" y="0" width="92" height="78"/>
+            </g>
+          </svg>
+        </a>
+      </div>
 
       <article class="ferry">
         <a class="demo" href="https://sensmon3.github.io/model-ferry/">
           <h2>Model Ferry<svg aria-hidden="true"><use href="#arrow"/></svg></h2>
-          <p data-zh="首字超时，切到备用节点">First token late? Switch providers.</p>
+          <p data-zh="首字超时，换个模型">Switch before the first token.</p>
           <img src="art/ferry.svg" data-zh-src="art/ferry.zh-CN.svg" alt="">
         </a>
         <div class="meta">
@@ -89,11 +215,12 @@
       <article class="route">
         <a class="demo" href="https://sensmon3.github.io/triage-desk/">
           <h2>Triage Desk<svg aria-hidden="true"><use href="#arrow"/></svg></h2>
-          <p data-zh="对照工单原文，决定转给谁">Check where AI wants to send a ticket.</p>
+          <p data-zh="两笔扣款，退哪笔？">Charged twice. Refund both?</p>
           <img src="art/route.svg" alt="">
         </a>
         <div class="meta">
           <span>Spring Boot · Vue 3</span>
+          <a class="more" data-path="overdue" data-zh="退款逾期" href="https://sensmon3.github.io/triage-desk/?lang=en&amp;followup=late">Late refund</a>
           <a class="source" href="https://github.com/SenSMon3/triage-desk">
             <svg aria-hidden="true"><use href="#code"/></svg>
             <span data-zh="源码">Source</span><span class="sr-only"> · Triage Desk</span>
@@ -104,7 +231,7 @@
       <article class="retry">
         <a class="demo" href="https://sensmon3.github.io/tool-receipts/">
           <h2>Tool Receipts<svg aria-hidden="true"><use href="#arrow"/></svg></h2>
-          <p data-zh="请求发两次，面单只打一张">Retry the print job. Get just one label.</p>
+          <p data-zh="重试也只打一张面单">Two attempts, one label.</p>
           <img src="art/retry.svg" alt="">
         </a>
         <div class="meta">
@@ -119,7 +246,7 @@
       <article class="revision">
         <a class="demo" href="https://sensmon3.github.io/source-window/">
           <h2>Source Window<svg aria-hidden="true"><use href="#arrow"/></svg></h2>
-          <p data-zh="退款期限改了，AI 还在引用旧条款">Check a RAG answer for stale quotes.</p>
+          <p data-zh="找出过期引用">Spot a stale quote.</p>
           <img src="art/revision.svg" alt="">
         </a>
         <div class="meta">
@@ -134,7 +261,7 @@
       <article class="handoff">
         <a class="demo" href="https://sensmon3.github.io/redis-inference-queue/">
           <h2>Redis Queue<svg aria-hidden="true"><use href="#arrow"/></svg></h2>
-          <p data-zh="进程 A 退出后，B 接手未完成的任务">Recover a job after a worker crashes.</p>
+          <p data-zh="A 掉线，B 接手">A crashed. B takes over.</p>
           <img src="art/handoff.svg" alt="">
         </a>
         <div class="meta">
@@ -149,7 +276,7 @@
       <article class="batching">
         <a class="demo" href="https://sensmon3.github.io/batch-lane/">
           <h2>Batch Lane<svg aria-hidden="true"><use href="#arrow"/></svg></h2>
-          <p data-zh="16 个请求，只跑一次推理">Run 16 requests in one inference call.</p>
+          <p data-zh="16 个请求一起跑">16 requests in one call.</p>
           <img src="art/batching.svg" alt="">
         </a>
         <div class="meta">
@@ -169,5 +296,34 @@
       <span data-zh="本站源码">Gallery source</span><svg aria-hidden="true"><use href="#arrow"/></svg>
     </a>
   </footer>
+  <dialog id="reel" aria-labelledby="project">
+    <div class="player-bar">
+      <strong class="reel-brand"><img src="mark.svg" width="28" height="28" alt="">SenSMon3</strong>
+      <span class="scene-no" id="number">01 / 07</span>
+      <div class="player-tools">
+        <button id="reel-lang" type="button">中文</button>
+        <button id="dismiss" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+      </div>
+    </div>
+    <section id="frame">
+      <div id="illustration" aria-hidden="true"></div>
+      <div id="script">
+        <h2 id="project"></h2>
+        <p id="subtitle" aria-live="polite" aria-atomic="true"></p>
+        <a id="try"><span data-zh="亲手试试">Try it</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+    <div id="transport">
+      <button id="backward" type="button"><svg aria-hidden="true"><use href="#back"/></svg></button>
+      <button id="play" type="button" autofocus><svg aria-hidden="true"><use href="#pause"/></svg></button>
+      <button id="forward" type="button"><svg aria-hidden="true"><use href="#back"/></svg></button>
+      <output id="elapsed" aria-live="off">0:00</output>
+      <input id="position" type="range" min="0" max="49" step="0.01" value="0">
+      <span>0:49</span>
+    </div>
+    <div id="chapters" role="group"></div>
+  </dialog>
 </body>
 </html>

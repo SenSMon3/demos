@@ -166,62 +166,317 @@ footer {
   .brand { font-size: 16px }
 }
 
-/* One wide track for the agent harness. */
-.yard {
+/* The first track is playable without leaving the gallery. The question
+   drawing also serves as the no-script poster and the first tour chapter. */
+#signal-yard {
   position: relative;
-  grid-column: 1 / -1;
-  background: #12263e;
-  color: #f9faf7;
-  overflow: hidden;
-}
-.yard .demo {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 45%;
-  align-items: stretch;
-  padding: 0;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+  grid-template-rows: 1fr auto;
+  grid-template-areas: "copy stage" "links stage";
+  color: #fbfaff;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 30% 95%, #1e3856 0, transparent 62%), #122341;
+  overflow: hidden;
+  transform: none;
+  --edge: clamp(23px, 3vw, 43px);
 }
-.yard .copy {
+#signal-yard :focus-visible { outline-color: #ffdf91 }
+#signal-yard a, #shift-controls, .yard-time, .yard-time > div, .yard-actions,
+.yard-type, .yard-links, #shift-replay { display: flex; align-items: center }
+.yard-copy { grid-area: copy; align-self: center; padding: 27px var(--edge) 19px }
+.yard-type {
+  gap: 12px;
+  font: 650 12px/1.4 ui-monospace, Consolas, monospace;
+  letter-spacing: .095em;
+  text-transform: uppercase;
+  color: #8ae3c7;
+}
+.yard-type a {
+  text-transform: none;
+  color: #c9e3f5;
+  font-size: 12px;
+  letter-spacing: 0;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: #a6cef119;
+}
+#yard-title {
+  display: block;
+  font-size: clamp(44px, 4.6vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+  margin: 12px 0 13px;
+  font-weight: 720;
+}
+.yard-copy p {
+  font-size: clamp(15px, 1.25vw, 17px);
+  line-height: 1.58;
+  margin: 0;
+  max-width: 42ch;
+  opacity: 1;
+  color: #dfebfc;
+  text-wrap: pretty;
+}
+.yard-copy p:lang(zh) { max-width: 24em; text-wrap: balance; line-height: 1.72 }
+.yard-actions { gap: 11px; margin-top: 24px; flex-wrap: wrap }
+.yard-actions a {
+  border-radius: 11px;
+  gap: 11px;
+  padding: 0 17px;
+  min-height: 46px;
+  font-size: 15px;
+  font-weight: 630;
+  white-space: nowrap;
+}
+.yard-actions svg { width: 17px; height: 17px }
+#night-shift { background: #ffcb82; color: #172443 }
+#night-shift:hover { background: #ffe2ae }
+#skill-test { background: #accdec10; box-shadow: inset 0 0 0 1px #bed5f266 }
+#skill-test:hover { background: #bdd9fc30 }
+.yard-links {
+  grid-area: links;
+  justify-self: start;
+  align-self: end;
+  gap: clamp(20px, 2vw, 29px);
+  margin: 0 var(--edge);
+  padding: 10px 0 16px;
+  font-size: 14px;
+  border-top: 1px solid #a4c1d838;
+  justify-content: start;
+  width: calc(100% - 2 * var(--edge));
+}
+#signal-yard .yard-links a {
+  flex: none;
+  flex-direction: row;
+  padding: 0;
+  margin: 0;
+  min-height: 35px;
+  width: auto;
+  white-space: nowrap;
+  background: transparent;
+  font-weight: 540;
+  text-decoration: none;
+  border-radius: 2px;
+  color: #c9d9f1;
+}
+#signal-yard .yard-links .source { color: #ffdc95 }
+#signal-yard .yard-links a:hover, .yard-type a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#signal-yard .demo img {
+  position: absolute;
+  inset: 0 0 0 43%;
+  width: 57%;
+  margin: auto;
+  height: 100%;
+  max-height: none;
+}
+#signal-yard:has(#scene svg) .demo img { display: none }
+.yard-stage {
+  grid-area: stage;
+  overflow: hidden;
+  align-self: stretch;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 17px 26px 66px;
+  background: #11203b;
 }
-.yard .label {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  font: 600 12px/1.5 ui-monospace, Consolas, monospace;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: #86e4d5;
+#scene {
+  flex: auto;
+  width: 100%;
+  position: relative;
+  aspect-ratio: 920/440;
+  overflow: hidden;
 }
-.yard .label::before { content: ""; width: 20px; height: 2px; background: currentColor }
-.yard h2 { font-size: clamp(26px, 2.45vw, 33px); justify-content: start; gap: 12px; margin: 4px 0 0 }
-.yard h2 svg { color: #ffcc78; width: 22px; height: 22px }
-.yard p { font-size: 16px; color: #e9eef6; margin: 6px 0 0; text-wrap: pretty }
-.yard .demo img { height: auto; aspect-ratio: 768 / 332; align-self: center; object-fit: contain; object-position: center; margin: 0; min-height: 0 }
-.yard .meta {
+#scene svg {
+  fill: black;
+  stroke: none;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+  stroke-width: 1;
+  width: 100%;
+  height: 100%;
   position: absolute;
-  left: 26px;
-  width: calc(55% - 52px);
-  bottom: 6px;
-  margin: 0;
-  border-color: #9eb5d04d;
-  pointer-events: none;
+  display: block;
 }
-.yard .meta a { color: #ffda94; pointer-events: auto }
-.yard .demo:focus-visible { outline-offset: -4px; outline-color: #ffcc78 }
-@media (min-width: 801px) and (max-width: 1000px) {
-  .yard .copy { padding: 14px 19px 58px }
-  .yard p { font-size: 14px }
-  .yard .meta { left: 19px; width: calc(55% - 38px); bottom: 1px }
+#shift-controls {
+  padding: 13px clamp(18px, 1.9vw, 25px);
+  gap: 16px;
+  min-height: 70px;
+  background: #101d35;
+}
+.yard-time { gap: 14px; font-size: 14px; font-weight: 550; color: #e5eaf8 }
+.yard-time > div { padding: 3px; gap: 2px; border-radius: 11px; background: #263858 }
+.yard-time button {
+  width: 62px;
+  min-height: 35px;
+  font: 660 15px/1 ui-monospace, Consolas, monospace;
+  color: #e3ecff;
+  border-radius: 8px;
+}
+.yard-time button:hover { background: #385075 }
+.yard-time button[aria-pressed="true"] { background: #9eeacc; color: #0e3037 }
+.yard-result { font-size: 13px; color: #c2d2ec; margin-left: auto; text-align: right }
+#shift-calls {
+  display: block;
+  font: 650 16px/1.4 ui-monospace, Consolas, monospace;
+  color: #a3f3cf;
+}
+#signal-yard[data-step="waiting"] #shift-calls,
+#signal-yard[data-step="second"] #shift-calls { color: #ffda94 }
+#signal-yard[data-state="failed"] #shift-calls { color: #ffb698 }
+#shift-replay {
+  border-radius: 50%;
+  justify-content: center;
+  background: #223656;
+  color: #cde1f4;
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+#shift-replay svg { width: 19px; height: 19px }
+#shift-replay:hover { background: #374d74; color: white }
+#shift-replay:disabled { opacity: .48; cursor: default }
+@media (max-width: 1060px) {
+  .yard-copy { padding-block: 23px 17px }
+  #yard-title { font-size: clamp(36px, 4.8vw, 49px); margin: 9px 0 }
+  .yard-copy p { font-size: 15px }
+  .yard-actions { margin-top: 17px; gap: 8px }
+  .yard-actions a { min-height: 42px; padding-inline: 12px; font-size: 14px; gap: 8px }
+  .yard-links { padding: 6px 0 10px; font-size: 13px }
+  #shift-controls { padding: 10px 15px; gap: 11px; min-height: 62px }
+  .yard-time { font-size: 13px; gap: 10px }
+  .yard-time button { width: 52px; font-size: 14px }
+}
+@media (min-width: 801px) and (max-width: 950px) {
+  #signal-yard { --edge: 18px }
+  .yard-actions a { font-size: 13px; padding-inline: 11px }
+  .yard-actions svg { width: 14px; height: 14px }
+  .yard-copy p { font-size: 14px }
+  .yard-type { font-size: 11px; letter-spacing: .04em }
+  .yard-copy { padding-block: 17px 12px }
+  .yard-links { gap: 16px }
+  .yard-result { font-size: 12px }
+  .yard-time { flex-direction: column; align-items: start; gap: 4px }
+  .yard-time button { min-height: 31px }
+  #shift-calls { font-size: 15px }
 }
 @media (max-width: 800px) {
-  .yard .demo { display: flex }
-  .yard .copy { padding: 18px var(--pad) 14px }
-  .yard p { font-size: 15px }
-  .yard .demo img { height: auto; width: 100%; aspect-ratio: 768 / 332 }
-  .yard .meta { position: static; width: auto; margin: 0 var(--pad) }
-  .yard h2 { justify-content: space-between; font-size: 24px }
-  .yard .label { font-size: 11px }
+  #signal-yard {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    grid-template-areas: "copy" "stage" "links";
+    --edge: clamp(16px, 4.7vw, 28px);
+    border-radius: 17px;
+  }
+  .yard-copy { padding-block: 19px 18px }
+  #yard-title { font-size: clamp(35px, 6.4vw, 47px) }
+  .yard-copy p, .yard-copy p:lang(zh) { max-width: 62ch; font-size: 15px }
+  .yard-actions { margin-top: 16px; gap: 12px }
+  .yard-actions a { padding-inline: 16px }
+  #signal-yard .demo img { top: auto; left: 0; bottom: 53px; width: 100%; height: auto }
+  .yard-links { padding-block: 6px 7px; justify-content: space-between; font-size: 14px }
+  #shift-controls { min-height: 66px; padding-inline: var(--edge) }
 }
+@media (max-width: 540px) {
+  .yard-type, .yard-type a { font-size: 11px }
+  .yard-type { gap: 9px; letter-spacing: .065em }
+  #yard-title { margin: 5px 0 8px }
+  .yard-copy p, .yard-copy p:lang(zh) { font-size: 14px; line-height: 1.53 }
+  .yard-copy { padding-block: 16px }
+  .yard-actions { margin-top: 14px; gap: 9px }
+  .yard-actions a { gap: 7px; padding-inline: 13px; min-height: 40px }
+  .yard-actions svg { width: 15px; height: 15px }
+  #shift-controls { gap: 10px; padding-block: 9px }
+  .yard-time { align-items: start; gap: 4px; flex-direction: column; font-size: 12px }
+  .yard-time button { min-height: 31px; width: 51px; font-size: 13px }
+  .yard-result { font-size: 12px }
+  #shift-calls { font-size: 15px }
+  #shift-replay { width: 34px; height: 34px }
+  #shift-replay svg { height: 16px; width: 16px }
+  .yard-links { font-size: 13px }
+}
+@media (max-width: 359px) {
+  #signal-yard { --edge: 13px }
+  .yard-actions a { font-size: 13px; padding-inline: 11px }
+  .yard-time button { width: 42px }
+  .yard-links { gap: 10px; font-size: 12px }
+  .yard-result { font-size: 11.5px }
+  #shift-controls { gap: 7px }
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: 1fr 48%;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  border-radius: 21px;
+  background: linear-gradient(105deg,#e5f1ce,#d6efdc 44%,#99d8d2);
+  padding: 0 27px;
+  color: #143e42;
+}
+.feature-text { padding: 22px 0; display: grid; justify-items: start }
+.feature-line { font: 650 12px/1.5 ui-monospace, Consolas, monospace; text-transform: uppercase; color: #286861; letter-spacing: .075em }
+.feature-title { font-size: clamp(24px,2.65vw,32px); line-height: 1.15; font-weight: 740; letter-spacing: -.04em; margin: 6px 0 }
+.feature-title:lang(zh) { letter-spacing: -.015em }
+.feature-sub { font-size: 16px; text-wrap: pretty }
+.try-lab { display: inline-flex; align-items: center; gap: 10px; margin-top: 17px; font-size: 14px; padding: 9px 16px; border-radius: 10px; background: #134744; color: white; font-weight: 600 }
+.try-lab svg { width: 16px; height: 16px }
+.feature:hover .try-lab { background: #0c6157 }
+.postcard { width: 100%; height: auto; stroke: none; overflow: visible }
+.postcard .calendar-num { text-anchor: middle; font: 800 21px system-ui; fill: #b34c29 }
+.courier { animation: carry 6s ease-in-out infinite }
+.fare { animation: ferry-wave 3.7s ease-in-out infinite; transform-origin: 419px 111px }
+@keyframes carry { 0%,100% { transform: translate(-93px,21px) } 50% { transform: translate(108px,14px) } 25%,75% { transform: translateY(-6px) } }
+@keyframes ferry-wave { 25% { transform: rotate(-2deg) translateY(3px) } 75% { transform: rotate(2deg) translateY(-2px) } }
+html[data-still] .postcard * { animation-play-state: paused }
+@media (prefers-reduced-motion: reduce) {
+  .postcard .courier, .postcard .fare { animation: none }
+}
+.more { color: inherit; text-decoration: underline; text-underline-offset: 3px; margin-left: auto; margin-right: 12px; font-weight: 550 }
+@media(max-width: 1010px){
+  .feature { grid-template-columns: 1fr 44%; padding: 0 20px }
+  .feature-sub { font-size: 15px }
+}
+@media(max-width: 800px) {
+  .feature { padding: 0 18px; grid-template-columns: 1fr; gap: 0; margin-bottom: 14px }
+  .feature-text { padding: 17px 0 0 }
+  .feature-title { font-size: clamp(22px,5.6vw,27px) }
+  .postcard { width: min(100%,450px); margin: -7px auto 7px }
+  .try-lab { margin-top: 11px; font-size: 13px }
+  .more { margin-right: 7px }
+}
+@media(max-width: 390px) {
+  .feature { padding: 0 14px }
+  .more { font-size: 12px }
+  .meta:has(.more) > span { display: none }
+  .more { margin-left: 0 }
+}
+/* The two experiments span several projects. */
+.pair {display:grid; grid-column:1/-1; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px}
+.pair .feature {position:relative; margin:0; grid-template-columns:1fr; grid-template-rows:1fr auto; gap:0; align-items:start; padding:0 24px 4px; overflow:hidden}
+.pair #returns {background:linear-gradient(130deg,#e1f5ee,#b4e1ec 67%,#98d0e2);color:#13344c}
+.pair .feature-text {padding:20px 0 2px}
+.pair .feature-title {font-size:clamp(22px,2.17vw,30px);margin:11px 0 5px}
+.pair .feature-sub {font-size:15px;max-width:45ch}
+.pair .postcard {width:100%;max-width:445px;justify-self:center}
+.pair .try-lab {position:absolute; top:14px;right:17px; margin:0; width:32px; height:32px; border-radius:50%; justify-content:center; padding:0; transition:transform .2s}
+.pair #returns .try-lab {background:#173853}
+.pair .try-lab span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.pair .feature:hover .try-lab {transform:translate(2px,-2px)}
+.sorter .delivery {animation:sort 6s ease-in-out infinite;transform:translateX(181px)}
+.sorter .rollers {animation:rollers 1.5s linear infinite}
+.sorter .printout {transform-origin:400px 102px;animation:slip 6s ease-in-out infinite}
+.sorter .scan {animation:shine 6s ease-in-out infinite}
+@keyframes sort {0% {transform:translateX(37px);opacity:0}10%{opacity:1}32%,48% {transform:translateX(181px)}78%,89%{transform:translateX(284px);opacity:1}96%,100%{transform:translateX(284px);opacity:0}}
+@keyframes rollers {to{stroke-dashoffset:-78}}
+@keyframes slip {0%,57%{transform:scaleY(0)}80%,93%{transform:scaleY(1);opacity:1}100%{opacity:0}}
+@keyframes shine {0%,20%,65%,100%{opacity:.1}37%,49%{opacity:.9}}
+html[data-still] .sorter * {animation:none}
+@media(prefers-reduced-motion:reduce){.sorter * {animation:none!important}}
+@media(max-width:950px){.pair{gap:14px}.pair .feature{padding:0 17px}.pair .feature-text {padding-top:16px}.pair .feature-sub{font-size:14px}.pair .feature-line{font-size:11px}.pair .try-lab{top:11px;right:14px}}
+@media(max-width:760px){.pair {grid-template-columns:1fr}.pair .postcard{max-width:370px}.pair .feature-text{padding-bottom:6px}}

@@ -1,0 +1,6 @@
+{
+  "name": "project-demos-tests",
+  "private": true,
+  "scripts": { "test": "node --test refund.test.mjs gallery.test.cjs" },
+  "devDependencies": { "playwright-core": "1.66.1" }
+}

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When will my refund arrive? · SenSMon3</title>
+  <meta name="description" content="Change the refund policy while a support reply is in flight. Follow one ticket through four services and decide if the draft can go to review.">
+  <meta name="theme-color" content="#f9f8f1">
+  <meta property="og:title" content="When will my refund arrive?">
+  <meta property="og:description" content="A little detour through four services. Try changing the policy from ten days to three.">
+  <meta property="og:image" content="https://sensmon3.github.io/demos/refund/preview.png">
+  <link rel="icon" href="../mark.svg">
+  <link rel="alternate" hreflang="en" href="https://sensmon3.github.io/demos/refund/?lang=en">
+  <link rel="alternate" hreflang="zh-CN" href="https://sensmon3.github.io/demos/refund/?lang=zh">
+  <link rel="stylesheet" href="harbor.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.4 7M3 4v6h6"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M9 15l6-6m-4-3 2-2a5 5 0 0 1 7 7l-3 3m-4 4-2 2a5 5 0 0 1-7-7l3-3"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8zM8 12h8"/></symbol>
+    <symbol id="skip-icon" viewBox="0 0 24 24"><path d="M5 5l10 7-10 7V5zm14 0v14"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+  </svg>
+  <header>
+    <a id="home" href="../"><svg class="icon left"><use href="#arrow"/></svg><span data-zh="演示合集">All demos</span></a>
+    <nav>
+      <a class="repo" href="https://github.com/SenSMon3/model-ferry/blob/main/lab/refund_live.py" aria-label="Source code / 源码"><svg class="icon"><use href="#code"/></svg><span data-zh="源码">Code</span></a>
+      <div class="languages" role="group" aria-label="Language / 语言">
+        <button id="en" type="button" lang="en" aria-pressed="true" aria-label="English">EN</button>
+        <button id="zh" type="button" lang="zh-CN" aria-pressed="false">中文</button>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <h1 data-zh="退款什么时候到账？">When will my refund arrive?</h1>
+        <p id="lead" data-zh="客服还在写回复，退款周期从 10 个工作日改成了 3 个。能及时发现吗？">The policy went from ten business days to three while the reply was in flight. Will anyone catch it?</p>
+      </div>
+      <button type="button" class="link" id="share"><svg class="icon"><use href="#link"/></svg><span data-zh="复制链接">Copy link</span></button>
+    </section>
+    <div id="loader" role="status"></div>
+    <noscript>This replay needs JavaScript. <a href="https://github.com/SenSMon3/model-ferry/blob/main/docs/refund-lab.md">Read the six cases</a> · <a lang="zh-CN" href="https://github.com/SenSMon3/model-ferry/blob/main/docs/refund-lab.zh-CN.md">查看六种退款情形</a></noscript>
+    <div id="lab" hidden>
+      <section id="map" data-scene="0">
+        <div class="sea">
+          <svg class="route" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 220">
+            <path id="track"/>
+            <path id="taken"/>
+          </svg>
+          <div class="shore">
+            <button type="button" class="port" data-place="source">
+              <svg class="picture" viewBox="0 0 240 153" aria-hidden="true"><use href="harbor.svg#library"/><text id="number" x="112" y="88">10</text></svg>
+              <span>Source Window</span>
+            </button>
+            <button type="button" class="port" data-place="desk">
+              <svg class="picture" viewBox="0 0 240 153" aria-hidden="true"><use href="harbor.svg#office"/><use class="flag" href="harbor.svg#flag"/></svg>
+              <span>Triage Desk</span>
+            </button>
+            <button type="button" class="port" data-place="redis">
+              <svg class="picture" viewBox="0 0 240 153" aria-hidden="true"><use href="harbor.svg#dock"/><use class="cargo" href="harbor.svg#parcel"/></svg>
+              <span>Redis Queue</span>
+            </button>
+            <button type="button" class="port" data-place="ferry">
+              <svg class="picture" viewBox="0 0 240 153" aria-hidden="true"><use href="harbor.svg#wake"/><use class="tug" href="harbor.svg#tug"/></svg>
+              <span>Model Ferry</span>
+            </button>
+          </div>
+          <div class="flight" aria-hidden="true">
+            <svg class="bird" viewBox="0 0 100 84"><use href="harbor.svg#mail"/><use href="harbor.svg#pip"/><use class="wing" href="harbor.svg#wing"/></svg>
+          </div>
+        </div>
+        <div class="transport">
+          <button type="button" id="playback" class="round" aria-label="Play"><svg class="icon"><use href="#play"/></svg></button>
+          <div class="caption">
+            <div><span id="step">01 / 06</span> <span id="voice" aria-live="polite"></span></div>
+            <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Replay position">
+          </div>
+          <div class="counts" id="counts"></div>
+          <button type="button" id="skip" aria-label="Skip to result"><svg class="icon"><use href="#skip-icon"/></svg></button>
+        </div>
+      </section>
+      <section id="choices">
+        <fieldset><legend data-zh="退款周期（工作日）">Business days</legend>
+          <div class="tabs">
+            <button type="button" data-window="ten">10</button>
+            <button type="button" data-window="change">10 <svg class="icon"><use href="#arrow"/></svg> 3</button>
+            <button type="button" data-window="three">3</button>
+          </div>
+        </fieldset>
+        <fieldset><legend data-zh="模型怎么写">Draft wording</legend>
+          <div class="tabs">
+            <button type="button" data-wording="copy" data-zh="逐字引用">Quote</button>
+            <button type="button" data-wording="rewrite" data-zh="换个说法">Reword</button>
+          </div>
+        </fieldset>
+      </section>
+      <section id="paper" data-decision="refresh_source">
+        <div class="evidence">
+          <section><h2><span data-zh="客服草稿">Draft reply</span><small id="old"></small></h2><p id="draft"></p></section>
+          <section><h2><span data-zh="最新条款">Current policy</span><small id="now"></small></h2><p id="policy"></p></section>
+        </div>
+        <div class="result" aria-live="polite" aria-atomic="true">
+          <h2 id="result-heading"><svg class="icon"><use href="#stop"/></svg><span></span></h2>
+          <p id="reason"></p>
+          <button type="button" class="action" id="fix"><span></span><svg class="icon"><use href="#arrow"/></svg></button>
+        </div>
+      </section>
+      <details id="trace">
+        <summary><span data-zh="查看这次运行的记录">Inspect this run</span><code id="outcome"></code></summary>
+        <div class="log">
+          <div class="guide">
+            <p data-zh="网页回放的是本机四个服务的运行记录。模型按脚本回复，没有连接支付系统，也不会发送邮件。">This page replays a local run of four services with a scripted model. It can't issue a refund or send mail.</p>
+            <div id="steps"></div>
+            <div class="how">
+              <a href="https://github.com/SenSMon3/model-ferry/blob/main/examples/refund_case.py" data-zh="核对规则">Review rule</a>
+              <a href="refund-lab.json" data-zh="六条原始记录">All six traces</a>
+              <a href="https://github.com/SenSMon3/model-ferry/blob/main/docs/refund-lab.md" id="local" data-zh="在本机跑一遍">Run locally</a>
+            </div>
+          </div>
+          <pre id="raw" tabindex="0" aria-label="JSON"></pre>
+        </div>
+      </details>
+      <footer>
+        <span data-zh="四个服务的本地回放 · 模型使用固定回复">Recorded on localhost · Scripted model</span>
+        <a href="https://sensmon3.github.io/triage-desk/" id="pip"><span data-zh="和客服 Pip 聊聊">Talk to Pip</span><svg class="icon"><use href="#external"/></svg></a>
+      </footer>
+    </div>
+  </main>
+  <div id="notice" role="status"></div>
+</body>
+</html>
