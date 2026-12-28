@@ -480,3 +480,67 @@ html[data-still] .sorter * {animation:none}
 @media(prefers-reduced-motion:reduce){.sorter * {animation:none!important}}
 @media(max-width:950px){.pair{gap:14px}.pair .feature{padding:0 17px}.pair .feature-text {padding-top:16px}.pair .feature-sub{font-size:14px}.pair .feature-line{font-size:11px}.pair .try-lab{top:11px;right:14px}}
 @media(max-width:760px){.pair {grid-template-columns:1fr}.pair .postcard{max-width:370px}.pair .feature-text{padding-bottom:6px}}
+
+/* The customer return runs through the shop on the right. */
+.aftercare {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  align-items: center;
+  gap: 22px;
+  padding: 19px 20px 19px 28px;
+  border-radius: 21px;
+  color: #123e38;
+  background: #e3f3e9;
+}
+.aftercare .parcel-copy { display: grid; justify-items: start; padding: 6px 0 }
+.aftercare .feature-sub { max-width: 44ch; color: #355e55 }
+.aftercare .feature-title { margin: 7px 0 }
+.parcel-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 14px }
+.aftercare .try-lab { margin-top: 0; background: #075d4c }
+.aftercare .try-lab:hover { background: #043e36 }
+#return-film { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-size: 14px; font-weight: 650 }
+#return-film:hover { text-decoration: underline; text-underline-offset: 4px }
+#return-film svg { width: 15px; height: 15px }
+#return-player { color: #f4fff6; background: #0d2825; border: 0; width: min(96vw,1050px); max-width: 96vw; max-height: 96dvh; padding: 0; border-radius: 16px }
+html:has(#return-player[open]) { overflow: hidden }
+#return-player::backdrop { background: rgb(5 26 30 / 80%); backdrop-filter: blur(5px) }
+#return-player video { display: block; width: 100%; aspect-ratio: 64 / 45; max-height: 72vh; max-height: 72dvh; background: #071312 }
+.film-head, .film-foot { display: flex; align-items: center; gap: 5px 14px; padding: 8px 18px; font-size: 14px }
+.film-head strong, #film-note { flex: 1 }
+.film-head button, .film-foot a { padding: 8px 0; color: #ddffed; font-weight: 650 }
+.film-foot { flex-wrap: wrap; font-size: 13px }
+.film-head button:hover, .film-foot a:hover { text-decoration: underline }
+#return-player :focus-visible { outline: 2px solid #ffe59d; outline-offset: 2px }
+@media (orientation: portrait) and (max-width: 700px) {
+  #return-player video { aspect-ratio: 14 / 27; max-height: calc(96vh - 128px); max-height: calc(96dvh - 128px) }
+}
+@media(max-width:520px) {
+  .film-head, .film-foot { padding: 7px 12px; column-gap: 10px; font-size: 13px }
+  #film-note { flex-basis: 100% }
+}
+.parcel-trip { width: 100%; height: auto; display: block }
+.parcel-van { transform: translateX(243px) }
+.parcel-receipt { transform: translate(330px,44px) }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-still]) .parcel-van { animation: drive-home 8s ease-in-out infinite }
+  html:not([data-still]) .parcel-receipt { animation: show-receipt 8s ease-in-out infinite }
+}
+@keyframes drive-home {
+  0%,100% { transform: translateX(96px); opacity: 0 }
+  7%,14% { transform: translateX(96px); opacity: 1 }
+  61%,86% { transform: translateX(407px); opacity: 1 }
+  94%,99% { transform: translateX(407px); opacity: 0 }
+}
+@keyframes show-receipt {
+  0%,54%,100% { transform: translate(330px,74px); opacity: 0 }
+  67%,86% { transform: translate(330px,44px); opacity: 1 }
+  93% { transform: translate(330px,32px); opacity: 0 }
+}
+@media (max-width: 780px) {
+  .aftercare { grid-template-columns: 1fr; padding: 18px; gap: 14px }
+  .aftercare .parcel-copy { padding: 2px 2px 0 }
+  .aftercare .feature-sub { max-width: 58ch }
+  .aftercare .feature-title { font-size: 25px }
+  .parcel-trip { max-width: 540px; justify-self: center }
+}

@@ -15,7 +15,7 @@ const projects = [
 ];
 const assets = new Map();
 for (const name of fs.readdirSync(root, { recursive: true })) {
-  if (!/\.(?:css|html|m?js|json|png|svg)$/.test(name)) continue;
+  if (!/\.(?:css|html|m?js|json|png|svg|mp4)$/.test(name)) continue;
   const key = name.split(path.sep).join("/").replace(/index\.html$/, "");
   assets.set(home + key, path.join(root, name));
 }
@@ -81,6 +81,7 @@ async function checkLanguage(page, lang) {
   await link(page, "#returns", site + "/signal-yard/dispatch/", { lang });
   await link(page, "#refund", home + "refund/", { lang });
   await link(page, "[data-path=expiry]", site + "/signal-yard/", { lang, run: "deadline", hours: 6 });
+  await link(page, "#aftercare", site + "/triage-desk/returns/", { lang });
   await link(page, "[data-path=overdue]", site + "/triage-desk/", { lang, followup: "late" });
 
   const cards = await page.locator(".grid article").evaluateAll(nodes => nodes.map(card => ({
@@ -317,4 +318,42 @@ test("mobile and desktop breakpoints keep the controls in view", async t => {
       assert.deepEqual(clipped, [], lang + " at " + width);
     }
   }
+});
+
+test("the returns recording loads on demand and follows the gallery language", async t => {
+  const page = await open(t, 375, "no-preference");
+  const media = [];
+  page.on("request", request => {
+    if (request.url().endsWith(".mp4")) media.push(request.url());
+  });
+  await page.goto(home + "?lang=zh");
+  const viewer = page.locator("#return-player");
+  const video = viewer.locator("video");
+  assert.deepEqual(media, []);
+  assert.equal(await video.getAttribute("src"), null);
+  await page.locator("#return-film").click();
+  assert.equal(await viewer.isVisible(), true);
+  assert.equal(new URL(page.url()).searchParams.get("film"), "returns");
+  assert.equal(await video.getAttribute("src"), home + "returns/zh-mobile.mp4");
+  assert.equal(await page.locator(".parcel-van").evaluate(el => getComputedStyle(el).animationName), "none");
+  await page.locator("#film-lang").click();
+  assert.equal(await video.getAttribute("src"), home + "returns/en-mobile.mp4");
+  await page.setViewportSize({ width: 1180, height: 790 });
+  await page.waitForFunction(() => document.querySelector("#return-player video").src.endsWith("/en.mp4"));
+  await page.setViewportSize({ width: 375, height: 780 });
+  await page.waitForFunction(() => document.querySelector("#return-player video").src.endsWith("/en-mobile.mp4"));
+  await link(page, ".film-try", site + "/triage-desk/returns/", { lang: "en" });
+  await page.keyboard.press("Escape");
+  await viewer.waitFor({ state: "hidden" });
+  await page.waitForFunction(() => !document.querySelector("#return-player video").hasAttribute("src"));
+  assert.equal(new URL(page.url()).searchParams.has("film"), false);
+  await link(page, "#aftercare", site + "/triage-desk/returns/", { lang: "en" });
+  await checkWidth(page);
+
+  await page.goto(home + "?lang=zh&film=returns");
+  assert.equal(await viewer.isVisible(), true);
+  assert.equal(await video.evaluate(el => el.paused), true);
+  await link(page, "#film-file", home + "returns/zh-mobile.mp4");
+  await page.locator("#film-exit").click();
+  await checkWidth(page);
 });

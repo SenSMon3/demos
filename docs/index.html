@@ -17,11 +17,11 @@
   <link rel="alternate" hreflang="en" href="https://sensmon3.github.io/demos/">
   <link rel="alternate" hreflang="zh-CN" href="https://sensmon3.github.io/demos/?lang=zh">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="gallery.css?v=5">
+  <link rel="stylesheet" href="gallery.css?v=7">
   <link rel="stylesheet" href="reel.css">
   <!-- Signal Yard v0.2.0, docs/shift/scenery.js. Kept local for the gallery. -->
   <script defer src="art/night.js"></script>
-  <script defer src="gallery.js?v=5"></script>
+  <script defer src="gallery.js?v=7"></script>
   <script defer src="reel.js"></script>
 </head>
 <body>
@@ -125,6 +125,77 @@
           <a class="more" data-path="expiry" data-zh="时限冲突" href="https://sensmon3.github.io/signal-yard/?lang=en&amp;run=deadline&amp;hours=6">Expiry rules</a>
         </div>
       </article>
+
+      <section class="aftercare" aria-labelledby="parcel-title">
+        <span class="parcel-copy">
+          <span class="feature-line">Triage Desk × Signal Yard</span>
+          <span class="feature-title" id="parcel-title" data-zh="给帆布包办退货">Send the tote back</span>
+          <span class="feature-sub" data-zh="当一次买家，再换到客服这边。审核申请、收包裹、查退款记录。">Take both sides of a return. Review the request, receive the parcel and check the receipt.</span>
+          <span class="parcel-links">
+            <a class="try-lab" id="aftercare" data-path="aftercare" href="https://sensmon3.github.io/triage-desk/returns/?lang=en"><span data-zh="进入退货台">Open returns</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a id="return-film" href="returns/en.mp4" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#triangle"/></svg><span data-zh="看实录 · 33 秒">Watch the run · 33s</span></a>
+          </span>
+        </span>
+        <svg aria-hidden="true" class="parcel-trip" viewBox="0 0 530 198">
+          <defs>
+            <linearGradient id="evening" x1="0" y1="0" x2=".86" y2="1">
+              <stop stop-color="#083d37"/><stop offset="1" stop-color="#127664"/>
+            </linearGradient>
+            <g id="parcel-tree" stroke="#093a35" stroke-width="2.5" stroke-linejoin="round">
+              <path fill="#509c79" d="M0 50Q-24 53-11 19Q0-18 11 19Q24 53 0 50"/>
+              <path fill="#97d19a" stroke="none" d="M0 48Q-21 50-10 20Q-5 6 0 4"/>
+              <path d="M0 60V23M0 42l8-9M0 32l-5-7"/>
+            </g>
+          </defs>
+          <rect x="0" y="0" width="530" height="198" rx="15" fill="url(#evening)" stroke="none"/>
+          <g fill="#ffcf7d" stroke="none">
+            <circle cx="267" cy="98" r="63" opacity=".09"/><circle cx="267" cy="98" r="49" opacity=".14"/>
+            <circle cx="267" cy="98" r="36"/>
+            <path d="m178 30 2 6 6 2-6 2-2 6-2-6-6-2 6-2zm187-9 1 5 6 1-6 1-1 5-2-5-5-1 5-1zM67 31l2 6 6 2-6 1-2 6-2-6-6-1 6-2z"/>
+          </g>
+          <path d="M0 101 Q39 54 118 95T289 92T530 88V152H0" fill="#247e66" stroke="none"/>
+          <path d="M0 101Q83 72 185 100T334 93T530 113V152H0" fill="#185f50" stroke="none"/>
+          <path d="M0 124Q77 100 184 124T346 125T530 123V171H0" fill="#093e37" stroke="none"/>
+          <g stroke="#bde4bc" stroke-width="1.6" fill="none">
+            <path d="M105 34q8-3 13 4 5-7 13-6m180 8q9 1 13 7 6-7 14-5"/>
+            <path d="M162 65q2-7 10-6 11-20 23-3 13-2 14 9zM399 48q5-7 12-7 9-12 18 1 11-2 13 6z"/>
+          </g>
+          <use href="#parcel-tree" x="28" y="79"/><use href="#parcel-tree" x="143" y="81"/>
+          <use href="#parcel-tree" x="376" y="80"/><use href="#parcel-tree" x="506" y="80"/>
+          <g stroke="#103933" stroke-width="3.2" stroke-linejoin="round" fill="#ffefbe">
+            <path d="M45 91 80 59l35 32v49H45z"/>
+            <path fill="#d8aa6b" d="M115 91h16v49h-16z"/>
+            <path fill="#ff9a60" d="M39 92 80 54h21l37 38h-25L80 63 48 92z"/>
+            <path fill="#29826a" d="M70 140v-24a10 10 0 0 1 20 0v24z"/>
+            <path fill="#ffcf7d" d="M51 101h12v14H51zm47 0h11v14H98z"/>
+            <circle cx="80" cy="87" r="8" fill="#ffcf7d"/><path d="M72 87h16m-8-8v16"/>
+            <path d="M387 80h102v60H387z"/><path d="M380 86l10-24h96l10 24z" fill="#f58654"/>
+            <path d="M398 103h43v37h-43zm52 0h30v37h-30z" fill="#174d43"/>
+            <path stroke="#97c8a2" d="M401 112h37m-37 10h37m-37 10h37"/>
+            <path d="M387 87v9h102v-9" fill="#fff4cc"/><path stroke="#ffb16d" stroke-width="9" d="M400 88v7m19-7v7m19-7v7m19-7v7m19-7v7"/>
+            <path fill="#f7b25d" d="M454 125h14v15h-14zm14-7h10v22h-10z"/>
+          </g>
+          <path d="M0 142h530v36H0" fill="#34695a" stroke="none"/>
+          <path stroke="#c7daa0" stroke-width="2.8" stroke-dasharray="8 9" d="M80 161h367"/>
+          <g stroke="#073c36" stroke-width="3" fill="#ffedbf">
+            <circle cx="80" cy="161" r="6"/><circle cx="447" cy="161" r="6"/>
+            <g class="parcel-van">
+              <ellipse cx="0" cy="162" rx="42" ry="4" fill="#214c41" stroke="none"/>
+              <path d="M-33 156v-30h44v30z"/>
+              <path d="M11 135h14l9 12v9H11z" fill="#f49a52"/>
+              <path d="M17 138h7l5 8H17z" fill="#b5e7dd" stroke="none"/>
+              <path d="M-26 134h21m-21 7h12" stroke="#12866b"/>
+              <circle cx="-20" cy="156" r="6.6"/><circle cx="21" cy="156" r="6.6"/>
+            </g>
+          </g>
+          <g class="parcel-receipt" stroke="#073c36" stroke-width="2.5" stroke-linejoin="round">
+            <path fill="#fffdf0" d="M0 0h46v54l-8-6-8 6-7-6-8 6-7-6-8 6z"/>
+            <path d="M9 11h28M9 18h19" stroke="#6ba997"/>
+            <circle cx="35" cy="40" r="15" fill="#19a783" stroke="#fffdf0"/>
+            <path stroke="white" stroke-width="3.5" d="m28 39 5 5 9-10"/>
+          </g>
+        </svg>
+      </section>
 
       <div class="pair">
         <a class="feature" id="returns" data-path="dispatch" href="https://sensmon3.github.io/signal-yard/dispatch/?lang=en">
@@ -296,6 +367,20 @@
       <span data-zh="本站源码">Gallery source</span><svg aria-hidden="true"><use href="#arrow"/></svg>
     </a>
   </footer>
+  <dialog id="return-player" aria-labelledby="return-title">
+    <div class="film-head">
+      <strong id="return-title" data-zh="退货台 · 本机实录">Returns · Local recording</strong>
+      <button id="film-lang" type="button" data-zh="English">中文</button>
+      <button id="film-exit" type="button" data-zh="关闭" autofocus>Close</button>
+    </div>
+    <video controls muted playsinline preload="none" aria-labelledby="return-title" aria-describedby="film-note"></video>
+    <div class="film-foot">
+      <span id="film-note" data-zh="测试订单，未打款。">Test order. No payment was sent.</span>
+      <a id="film-file" href="returns/en.mp4" download data-zh="下载 MP4">Download MP4</a>
+      <a class="film-try" data-path="film-try" href="https://sensmon3.github.io/triage-desk/returns/?lang=en" data-zh="自己试试 →">Try it →</a>
+    </div>
+  </dialog>
+
   <dialog id="reel" aria-labelledby="project">
     <div class="player-bar">
       <strong class="reel-brand"><img src="mark.svg" width="28" height="28" alt="">SenSMon3</strong>

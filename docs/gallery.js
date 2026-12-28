@@ -37,7 +37,7 @@ function updateMotion() {
 
   // Give the still frame its own cache key. Some image decoders share
   // an animation timeline between fragment URLs of the same SVG.
-  document.documentElement.toggleAttribute("data-still", paused || reducedMotion.matches || !!document.querySelector("#reel")?.open);
+  document.documentElement.toggleAttribute("data-still", paused || reducedMotion.matches || !!document.querySelector("dialog[open]"));
   document.dispatchEvent(new Event("gallerymotion"));
   for (const { img, original } of illustrations) {
     const file = zh && img.dataset.zhSrc ? img.dataset.zhSrc : original;
@@ -225,4 +225,77 @@ language.hidden = motion.hidden = false;
   }
   $("shift-controls").hidden = !ready;
   select(row);
+})();
+
+// Both recordings follow the same nine steps. Keep the playhead when
+// switching languages and fetch no video until the visitor opens it.
+(() => {
+  const launch = document.getElementById("return-film");
+  const panel = document.getElementById("return-player");
+  const player = panel.querySelector("video");
+  const file = document.getElementById("film-file");
+  const exit = document.getElementById("film-exit");
+  const portrait = window.matchMedia("(orientation: portrait) and (max-width: 700px)");
+  let cursor = 0;
+
+  function source() {
+    const lang = document.documentElement.lang === "zh-CN" ? "zh" : "en";
+    launch.href = file.href = "returns/" + lang + (portrait.matches ? "-mobile" : "") + ".mp4";
+    player.lang = lang;
+  }
+  function loadAt(seconds, playing) {
+    const current = ++cursor;
+    player.onloadedmetadata = () => {
+      if (current === cursor && seconds > 0) player.currentTime = seconds;
+    };
+    player.src = file.href;
+    player.preload = "metadata";
+    if (playing) player.play().catch(() => { /* leave native controls available */ });
+  }
+  function openFilm(play) {
+    if (panel.open || document.querySelector("#reel[open]")) return;
+    const url = new URL(location.href);
+    url.searchParams.set("film", "returns");
+    rememberSelection(url);
+    panel.showModal();
+    updateMotion();
+    loadAt(0, play);
+  }
+  launch.addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !panel.showModal) return;
+    event.preventDefault();
+    openFilm(true);
+  });
+  document.getElementById("film-lang").addEventListener("click", () => {
+    const code = document.documentElement.lang === "zh-CN" ? "en" : "zh-CN";
+    language.querySelector('[lang="' + code + '"]').click();
+  });
+  exit.addEventListener("click", () => panel.close());
+  panel.addEventListener("close", () => {
+    ++cursor;
+    player.pause();
+    player.onloadedmetadata = null;
+    player.removeAttribute("src");
+    player.load();
+    const url = new URL(location.href);
+    url.searchParams.delete("film");
+    rememberSelection(url);
+    updateMotion();
+  });
+  function syncSource() {
+    const old = file.href;
+    source();
+    if (panel.open && old !== file.href) loadAt(player.currentTime, !player.paused);
+  }
+  document.addEventListener("gallerylanguage", syncSource);
+  portrait.addEventListener("change", syncSource);
+  panel.addEventListener("click", event => {
+    if (event.target !== panel) return;
+    const area = panel.getBoundingClientRect();
+    if (event.clientX < area.left || event.clientX > area.right ||
+        event.clientY < area.top || event.clientY > area.bottom) panel.close();
+  });
+  source();
+  const query = new URLSearchParams(location.search);
+  if (panel.showModal && query.get("film") === "returns" && !query.has("watch")) openFilm(false);
 })();
