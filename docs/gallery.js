@@ -227,45 +227,67 @@ language.hidden = motion.hidden = false;
   select(row);
 })();
 
-// Both recordings follow the same nine steps. Keep the playhead when
-// switching languages and fetch no video until the visitor opens it.
+// Each film has synchronized desktop and mobile cuts in both languages.
+// Select a source only when the viewer opens a film.
 (() => {
-  const launch = document.getElementById("return-film");
+  const films = {
+    returns: document.getElementById("return-film"),
+    shop: document.getElementById("shop-film")
+  };
   const panel = document.getElementById("return-player");
   const player = panel.querySelector("video");
   const file = document.getElementById("film-file");
   const exit = document.getElementById("film-exit");
   const portrait = window.matchMedia("(orientation: portrait) and (max-width: 700px)");
   let cursor = 0;
+  let active = "returns";
+  let resumeAt = 0;
+  const tryLink = panel.querySelector(".film-try");
 
   function source() {
     const lang = document.documentElement.lang === "zh-CN" ? "zh" : "en";
-    launch.href = file.href = "returns/" + lang + (portrait.matches ? "-mobile" : "") + ".mp4";
+    for (const [kind, link] of Object.entries(films)) {
+      link.href = kind + "/" + lang + (portrait.matches ? "-mobile" : "") + ".mp4";
+    }
+    file.href = films[active].href;
+    const isShop = active === "shop";
+    const zh = lang === "zh";
+    document.getElementById("return-title").textContent = isShop
+      ? (zh ? "Vendure · 退款回执" : "Vendure · Refund lookup")
+      : (zh ? "退货台 · 本机实录" : "Returns · Local recording");
+    tryLink.href = document.getElementById(isShop ? "shop-preview" : "aftercare").href;
     player.lang = lang;
   }
   function loadAt(seconds, playing) {
     const current = ++cursor;
+    resumeAt = seconds;
     player.onloadedmetadata = () => {
-      if (current === cursor && seconds > 0) player.currentTime = seconds;
+      if (current !== cursor) return;
+      if (seconds > 0) player.currentTime = Math.min(seconds, player.duration);
+      resumeAt = 0;
     };
     player.src = file.href;
     player.preload = "metadata";
     if (playing) player.play().catch(() => { /* leave native controls available */ });
   }
-  function openFilm(play) {
+  function openFilm(kind, play) {
     if (panel.open || document.querySelector("#reel[open]")) return;
+    active = kind;
+    source();
     const url = new URL(location.href);
-    url.searchParams.set("film", "returns");
+    url.searchParams.set("film", kind);
     rememberSelection(url);
     panel.showModal();
     updateMotion();
     loadAt(0, play);
   }
-  launch.addEventListener("click", event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !panel.showModal) return;
-    event.preventDefault();
-    openFilm(true);
-  });
+  for (const [kind, launch] of Object.entries(films)) {
+    launch.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !panel.showModal) return;
+      event.preventDefault();
+      openFilm(kind, true);
+    });
+  }
   document.getElementById("film-lang").addEventListener("click", () => {
     const code = document.documentElement.lang === "zh-CN" ? "en" : "zh-CN";
     language.querySelector('[lang="' + code + '"]').click();
@@ -285,7 +307,7 @@ language.hidden = motion.hidden = false;
   function syncSource() {
     const old = file.href;
     source();
-    if (panel.open && old !== file.href) loadAt(player.currentTime, !player.paused);
+    if (panel.open && old !== file.href) loadAt(resumeAt || player.currentTime, !player.paused);
   }
   document.addEventListener("gallerylanguage", syncSource);
   portrait.addEventListener("change", syncSource);
@@ -297,5 +319,6 @@ language.hidden = motion.hidden = false;
   });
   source();
   const query = new URLSearchParams(location.search);
-  if (panel.showModal && query.get("film") === "returns" && !query.has("watch")) openFilm(false);
+  const kind = query.get("film");
+  if (panel.showModal && Object.hasOwn(films, kind) && !query.has("watch")) openFilm(kind, false);
 })();

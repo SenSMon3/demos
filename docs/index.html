@@ -17,11 +17,11 @@
   <link rel="alternate" hreflang="en" href="https://sensmon3.github.io/demos/">
   <link rel="alternate" hreflang="zh-CN" href="https://sensmon3.github.io/demos/?lang=zh">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="gallery.css?v=7">
+  <link rel="stylesheet" href="gallery.css?v=8">
   <link rel="stylesheet" href="reel.css">
   <!-- Signal Yard v0.2.0, docs/shift/scenery.js. Kept local for the gallery. -->
   <script defer src="art/night.js"></script>
-  <script defer src="gallery.js?v=7"></script>
+  <script defer src="gallery.js?v=8"></script>
   <script defer src="reel.js"></script>
 </head>
 <body>
@@ -129,11 +129,16 @@
       <section class="aftercare" aria-labelledby="parcel-title">
         <span class="parcel-copy">
           <span class="feature-line">Triage Desk × Signal Yard</span>
-          <span class="feature-title" id="parcel-title" data-zh="给帆布包办退货">Send the tote back</span>
-          <span class="feature-sub" data-zh="当一次买家，再换到客服这边。审核申请、收包裹、查退款记录。">Take both sides of a return. Review the request, receive the parcel and check the receipt.</span>
+          <span class="feature-title" id="parcel-title" data-zh="这 84 美元退了吗？">Did the $84 refund go through?</span>
+          <span class="feature-sub" data-zh="包裹已经送回仓库。客服点了退款，页面却超时了。去查一查店铺的记录。">The tote is back at the warehouse. The shop timed out just as you clicked Refund. Check the payment before you try again.</span>
           <span class="parcel-links">
-            <a class="try-lab" id="aftercare" data-path="aftercare" href="https://sensmon3.github.io/triage-desk/returns/?lang=en"><span data-zh="进入退货台">Open returns</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a id="return-film" href="returns/en.mp4" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#triangle"/></svg><span data-zh="看实录 · 33 秒">Watch the run · 33s</span></a>
+            <a class="try-lab" id="shop-preview" data-path="shop" href="https://sensmon3.github.io/triage-desk/returns/?lang=en&amp;view=shop"><span data-zh="试一笔退货">Try a return</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a id="shop-film" href="shop/en.mp4" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#triangle"/></svg><span data-zh="Vendure 实录">Watch Vendure</span></a>
+          </span>
+          <span class="desk-links">
+            <a id="aftercare" data-path="aftercare" data-zh="手工登记退货" href="https://sensmon3.github.io/triage-desk/returns/?lang=en">Manual returns</a>
+            <span aria-hidden="true">·</span>
+            <a id="return-film" href="returns/en.mp4" aria-haspopup="dialog" data-zh="看手工对账 · 33 秒">Watch the receipt check · 33s</a>
           </span>
         </span>
         <svg aria-hidden="true" class="parcel-trip" viewBox="0 0 530 198">

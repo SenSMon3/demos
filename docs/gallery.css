@@ -499,9 +499,11 @@ html[data-still] .sorter * {animation:none}
 .parcel-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 14px }
 .aftercare .try-lab { margin-top: 0; background: #075d4c }
 .aftercare .try-lab:hover { background: #043e36 }
-#return-film { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-size: 14px; font-weight: 650 }
-#return-film:hover { text-decoration: underline; text-underline-offset: 4px }
-#return-film svg { width: 15px; height: 15px }
+#shop-film { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-size: 14px; font-weight: 650 }
+#shop-film:hover, .desk-links a:hover { text-decoration: underline; text-underline-offset: 4px }
+#shop-film svg { width: 15px; height: 15px }
+.desk-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin-top: 5px; color: #286056; font-size: 13px }
+.desk-links a { padding: 8px 0 }
 #return-player { color: #f4fff6; background: #0d2825; border: 0; width: min(96vw,1050px); max-width: 96vw; max-height: 96dvh; padding: 0; border-radius: 16px }
 html:has(#return-player[open]) { overflow: hidden }
 #return-player::backdrop { background: rgb(5 26 30 / 80%); backdrop-filter: blur(5px) }

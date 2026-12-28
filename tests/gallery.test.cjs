@@ -48,6 +48,21 @@ async function open(t, width, motion = "reduce", javaScriptEnabled = true) {
       errors.push("Unexpected request: " + url.href);
       return route.abort();
     }
+    // Simulate the byte ranges used by GitHub Pages. Chromium can't seek in
+    // an intercepted video when every range gets a complete 200 response.
+    if (file.endsWith(".mp4")) {
+      const data = fs.readFileSync(file);
+      const request = route.request().headers().range;
+      const range = /^bytes=(\d+)-(\d*)$/.exec(request || "");
+      const start = range ? Number(range[1]) : 0;
+      const end = range?.[2] ? Math.min(Number(range[2]), data.length - 1) : data.length - 1;
+      if (start > end) {
+        return route.fulfill({ status: 416, headers: { "Content-Range": "bytes */" + data.length } });
+      }
+      const headers = { "Accept-Ranges": "bytes", "Content-Type": "video/mp4" };
+      if (range) headers["Content-Range"] = "bytes " + start + "-" + end + "/" + data.length;
+      return route.fulfill({ status: range ? 206 : 200, headers, body: data.subarray(start, end + 1) });
+    }
     return route.fulfill({ path: file });
   });
   t.after(async () => {
@@ -82,6 +97,7 @@ async function checkLanguage(page, lang) {
   await link(page, "#refund", home + "refund/", { lang });
   await link(page, "[data-path=expiry]", site + "/signal-yard/", { lang, run: "deadline", hours: 6 });
   await link(page, "#aftercare", site + "/triage-desk/returns/", { lang });
+  await link(page, "#shop-preview", site + "/triage-desk/returns/", { lang, view: "shop" });
   await link(page, "[data-path=overdue]", site + "/triage-desk/", { lang, followup: "late" });
 
   const cards = await page.locator(".grid article").evaluateAll(nodes => nodes.map(card => ({
@@ -318,6 +334,39 @@ test("mobile and desktop breakpoints keep the controls in view", async t => {
       assert.deepEqual(clipped, [], lang + " at " + width);
     }
   }
+});
+
+test("the store recording keeps its playhead across languages, links and screen sizes", async t => {
+  const page = await open(t, 1140);
+  await page.goto(home + "?lang=en&film=shop");
+  const panel = page.locator("#return-player");
+  const video = panel.locator("video");
+  assert.ok(await panel.isVisible());
+  await page.waitForFunction(() => document.querySelector("#return-player video").readyState >= 1);
+  const duration = await video.evaluate(el => el.duration);
+  assert.ok(Math.abs(duration - 36) < 0.15);
+  assert.ok(await video.evaluate(el => el.paused));
+  await video.evaluate(el => { el.currentTime = 26; });
+  await page.locator("#film-lang").click();
+  await link(page, "#film-file", home + "shop/zh.mp4");
+  await link(page, ".film-try", site + "/triage-desk/returns/", { lang: "zh", view: "shop" });
+  await page.setViewportSize({ width: 390, height: 818 });
+  await page.waitForFunction(() => {
+    const el = document.querySelector("#return-player video");
+    return el.src.endsWith("/shop/zh-mobile.mp4") && Math.abs(el.currentTime - 26) < 0.1;
+  });
+  assert.ok(await video.evaluate(el => el.paused));
+  await checkWidth(page);
+  await page.locator("#film-exit").click();
+  await page.waitForFunction(() => !document.querySelector("#return-player video").hasAttribute("src"));
+  await page.locator("#return-film").click();
+  await link(page, "#film-file", home + "returns/zh-mobile.mp4");
+  assert.equal(new URL(await page.locator(".film-try").getAttribute("href")).searchParams.has("view"), false);
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => !document.querySelector("#return-player video").hasAttribute("src"));
+  await page.locator("#shop-film").click();
+  assert.equal(new URL(page.url()).searchParams.get("film"), "shop");
+  await link(page, "#film-file", home + "shop/zh-mobile.mp4");
 });
 
 test("the returns recording loads on demand and follows the gallery language", async t => {
